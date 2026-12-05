@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasamade Market — शेतकरी बाजार भाव</title>
+  <meta name="theme-color" content="#1b5e20" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/jpeg" href="IMG-20261205-WA013.jpg" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f4f7f4; color: #1a2e1a; padding-bottom: 40px; }
+    header {
+      background: #1b5e20;
+      color: #ffffff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    header h1 { font-size: 20px; margin-bottom: 4px; }
+    header p { font-size: 13px; opacity: 0.9; }
+    .container { max-width: 680px; margin: 16px auto; padding: 0 14px; }
+    .banner {
+      background: #e8f5e9;
+      border-left: 4px solid #1b5e20;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #c8d8c8;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .item-name { font-size: 17px; font-weight: bold; color: #1b5e20; }
+    .item-sub { font-size: 13px; color: #556b55; margin-top: 3px; }
+    .price-box { text-align: right; }
+    .price { font-size: 17px; font-weight: bold; color: #0d47a1; }
+    .unit { font-size: 12px; color: #666; }
+    .add-box {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .add-box h2 { font-size: 16px; margin-bottom: 10px; color: #1b5e20; }
+    .add-box input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .btn {
+      width: 100%;
+      background: #1b5e20;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn:active { background: #144717; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Kasamade Market</h1>
+    <p>शेतकरी कसमाडे बाजार भाव • लाईव्ह माहिती</p>
+  </header>
+
+  <div class="container">
+    <div class="banner">
+      स्वागत आहे! येथे कसमाडे व परिसरातील शेतीमालाचे दर पाहता आणि जोडता येतील.
+    </div>
+
+    <input
+      type="text"
+      id="searchInput"
+      class="search-box"
+      placeholder="शेतमाल शोधा (उदा. कांदा, कापूस, मका)..."
+      oninput="renderRates()"
+    />
+
+    <div id="ratesList"></div>
+
+    <div class="add-box">
+      <h2>नवीन बाजार भाव जोडा</h2>
+      <input type="text" id="cropName" placeholder="शेतमालाचे नाव (उदा. सोयाबीन)" />
+      <input type="text" id="cropMarket" placeholder="बाजार / विभाग (उदा. कसमाडे / मालेगाव)" />
+      <input type="number" id="cropRate" placeholder="दर (₹ प्रती क्विंटल)" />
+      <button class="btn" onclick="addRate()">भाव सेव्ह करा</button>
+    </div>
+  </div>
+
+  <script>
+    const defaultRates = [
+      { crop: "कांदा (लाल)", market: "कसमाडे बाजार", rate: "2450", unit: "प्रती क्विंटल" },
+      { crop: "कापूस", market: "कसमाडे बाजार", rate: "7300", unit: "प्रती क्विंटल" },
+      { crop: "मका", market: "कसमाडे बाजार", rate: "2180", unit: "प्रती क्विंटल" },
+      { crop: "सोयाबीन", market: "कसमाडे बाजार", rate: "4650", unit: "प्रती क्विंटल" }
+    ];
+
+    function getRates() {
+      const saved = localStorage.getItem("kasamadeRates");
+      if (!saved) {
+        localStorage.setItem("kasamadeRates", JSON.stringify(defaultRates));
+        return defaultRates;
+      }
+      return JSON.parse(saved);
+    }
+
+    function renderRates() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const listEl = document.getElementById("ratesList");
+      const rates = getRates().filter(
+        item =>
+          item.crop.toLowerCase().includes(query) ||
+          item.market.toLowerCase().includes(query)
+      );
+
+      if (rates.length === 0) {
+        listEl.innerHTML = '<div class="banner">कोणताही दर सापडला नाही.</div>';
+        return;
+      }
+
+      listEl.innerHTML = rates
+        .map(
+          item => `
+          <div class="card">
+            <div>
+              <div class="item-name">${item.crop}</div>
+              <div class="item-sub">${item.market}</div>
+            </div>
+            <div class="price-box">
+              <div class="price">₹ ${item.rate}</div>
+              <div class="unit">${item.unit}</div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function addRate() {
+      const crop = document.getElementById("cropName").value.trim();
+      const market = document.getElementById("cropMarket").value.trim() || "कसमाडे बाजार";
+      const rate = document.getElementById("cropRate").value.trim();
+
+      if (!crop || !rate) {
+        alert("कृपया शेतमालाचे नाव आणि दर भरा.");
+        return;
+      }
+
+      const rates = getRates();
+      rates.unshift({ crop, market, rate, unit: "प्रती क्विंटल" });
+      localStorage.setItem("kasamadeRates", JSON.stringify(rates));
+
+      document.getElementById("cropName").value = "";
+      document.getElementById("cropMarket").value = "";
+      document.getElementById("cropRate").value = "";
+      renderRates();
+    }
+
+    renderRates();
+  </script>
+</body>
+</html>
