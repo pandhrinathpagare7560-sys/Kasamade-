@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#131921" />
+  <meta name="description" content="Kasamade Market - स्थानिक बाजार, शेतमाल आणि रोजच्या गरजेच्या वस्तू एकाच ठिकाणी." />
   <title>Kasamade Market - पूर्ण ई-कॉमर्स प्लॅटफॉर्म</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -22,6 +24,42 @@
       scrollbar-width: none;
     }
   </style>
+  <script>
+    (function setupPwaManifest() {
+      try {
+        const iconSvg = encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f172a"/><path d="M18 22H46L42 40H22L18 22Z" stroke="#ff9900" stroke-width="3" stroke-linejoin="round" fill="#1e293b"/><path d="M25 22C25 16.5 39 16.5 39 22" stroke="#4ade80" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="25" cy="46" r="3" fill="#ff9900"/><circle cx="39" cy="46" r="3" fill="#ff9900"/></svg>'
+        );
+        const manifestObj = {
+          name: "Kasamade Market",
+          short_name: "Kasamade",
+          description: "Kasamade Market - स्थानिक बाजार, शेतमाल आणि रोजच्या गरजेच्या वस्तू एकाच ठिकाणी.",
+          start_url: "./",
+          scope: "./",
+          display: "standalone",
+          background_color: "#eaeded",
+          theme_color: "#131921",
+          icons: [
+            {
+              src: "data:image/svg+xml;charset=utf-8," + iconSvg,
+              sizes: "any",
+              type: "image/svg+xml",
+              purpose: "any maskable"
+            }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const url = URL.createObjectURL(blob);
+        let link = document.querySelector('link[rel="manifest"]');
+        if (!link) {
+          link = document.createElement("link");
+          link.rel = "manifest";
+          document.head.appendChild(link);
+        }
+        link.href = url;
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -701,7 +739,7 @@
         setPrefTitle: "सूचना व स्टोर प्राथमिकताएं",
         setNotifyLabel: "ऑर्डर व KYC सूचना दिखाएं",
         setKycStrictLabel: "केवल KYC पूर्ण विक्रेताओं को प्राथमिकता",
-        resetTitle: "स्टोर डेटा रीसेट करें",
+        resetTitle: "स्टोअर डेटा रीसेट करें",
         resetDesc: "मूल डेमो वस्तुएं फिर लोड करें या स्थानीय डेटा साफ़ करें.",
         restoreCatalogBtn: "डेमो वस्तुएं रीस्टोर करें",
         clearAllDataBtn: "सारा डेटा रीसेट",
