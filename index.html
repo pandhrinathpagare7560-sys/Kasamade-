@@ -1,1709 +1,1472 @@
-```html
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#131921" />
-  <meta name="description" content="Kasamade Market - स्थानिक बाजार, शेतमाल आणि रोजच्या गरजेच्या वस्तू एकाच ठिकाणी." />
-  <title>Kasamade Market - पूर्ण ई-कॉमर्स प्लॅटफॉर्म</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #eaeded;
-      color: #0f1111;
-      overflow-x: hidden;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
-  <script>
-    (function setupPwaManifest() {
-      try {
-        const iconSvg = encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f172a"/><path d="M18 22H46L42 40H22L18 22Z" stroke="#ff9900" stroke-width="3" stroke-linejoin="round" fill="#1e293b"/><path d="M25 22C25 16.5 39 16.5 39 22" stroke="#4ade80" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="25" cy="46" r="3" fill="#ff9900"/><circle cx="39" cy="46" r="3" fill="#ff9900"/></svg>'
-        );
-        const manifestObj = {
-          name: "Kasamade Market",
-          short_name: "Kasamade",
-          description: "Kasamade Market - स्थानिक बाजार, शेतमाल आणि रोजच्या गरजेच्या वस्तू एकाच ठिकाणी.",
-          start_url: "./",
-          scope: "./",
-          display: "standalone",
-          background_color: "#eaeded",
-          theme_color: "#131921",
-          icons: [
-            {
-              src: "data:image/svg+xml;charset=utf-8," + iconSvg,
-              sizes: "any",
-              type: "image/svg+xml",
-              purpose: "any maskable"
-            }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-        const url = URL.createObjectURL(blob);
-        let link = document.querySelector('link[rel="manifest"]');
-        if (!link) {
-          link = document.createElement("link");
-          link.rel = "manifest";
-          document.head.appendChild(link);
-        }
-        link.href = url;
-      } catch (e) {}
-    })();
-  </script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#131921" />
+<meta name="description" content="Kasamade Market - स्थानिक बाजार, शेतमाल आणि रोजच्या गरजेच्या वस्तू एकाच ठिकाणी." />
+<title>Kasamade Market - पूर्ण ई-कॉमर्स प्लॅटफॉर्म</title>
+<link rel="manifest" href="manifest.json" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+body {
+font-family: 'Inter', sans-serif;
+background-color: #eaeded;
+color: #0f1111;
+overflow-x: hidden;
+}
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+</style>
+<script>
+(function setupPwaManifest() {
+try {
+const iconSvg = encodeURIComponent(
+'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f172a"/><path d="M18 22H46L42 40H22L18 22Z" stroke="#ff9900" stroke-width="3" stroke-linejoin="round" fill="#1e293b"/><path d="M25 22C25 16.5 39 16.5 39 22" stroke="#4ade80" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="25" cy="46" r="3" fill="#ff9900"/><circle cx="39" cy="46" r="3" fill="#ff9900"/></svg>'
+);
+const manifestObj = {
+name: "Kasamade Market",
+short_name: "Kasamade",
+description: "Kasamade Market - स्थानिक बाजार, शेतमाल आणि रोजच्या गरजेच्या वस्तू एकाच ठिकाणी.",
+start_url: "./",
+scope: "./",
+display: "standalone",
+background_color: "#eaeded",
+theme_color: "#131921",
+icons: [
+{
+src: "data:image/svg+xml;charset=utf-8," + iconSvg,
+sizes: "any",
+type: "image/svg+xml",
+purpose: "any maskable"
+}
+]
+};
+const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+const url = URL.createObjectURL(blob);
+let link = document.querySelector('link[rel="manifest"]');
+if (!link) {
+link = document.createElement("link");
+link.rel = "manifest";
+document.head.appendChild(link);
+}
+link.href = url;
+} catch (e) {}
+})();
+</script>
 </head>
 <body class="min-h-screen flex flex-col">
-
-  <!-- Toast / Status Message Box -->
-  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 shadow-2xl border border-amber-400/50 transition-all duration-300">
-    <div class="flex items-center justify-between gap-3">
-      <span id="toastText" class="text-sm font-medium"></span>
-      <button type="button" onclick="hideToast()" class="text-amber-400 hover:text-amber-300 font-bold text-xs px-2 py-1 rounded-md bg-white/10">✕</button>
-    </div>
-  </div>
-
-  <!-- Top Amazon-style Navigation Header -->
-  <header class="bg-[#131921] text-white sticky top-0 z-40 shadow-md">
-    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <!-- Brand + Active Role Badge -->
-      <div class="flex items-center gap-2.5">
-        <button type="button" onclick="switchTab('store')" class="flex items-center gap-2.5 text-left focus:outline-none group">
-          <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 rounded-xl shadow-md ring-1 ring-amber-400/50 bg-[#1e293b] p-1">
-            <defs>
-              <linearGradient id="kmGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffb703" />
-                <stop offset="55%" stop-color="#ff9900" />
-                <stop offset="100%" stop-color="#2e7d32" />
-              </linearGradient>
-            </defs>
-            <rect x="4" y="4" width="56" height="56" rx="14" stroke="url(#kmGrad)" stroke-width="3" fill="#0f172a" />
-            <path d="M18 22H46L42 40H22L18 22Z" stroke="#ff9900" stroke-width="2.8" stroke-linejoin="round" fill="#1e293b" />
-            <path d="M25 22C25 16.5 39 16.5 39 22" stroke="#4ade80" stroke-width="2.8" stroke-linecap="round" />
-            <path d="M32 25C28.5 29 28.5 34 32 37C35.5 34 35.5 29 32 25Z" fill="#4ade80" />
-            <circle cx="25" cy="46" r="3" fill="#ff9900" />
-            <circle cx="39" cy="46" r="3" fill="#ff9900" />
-          </svg>
-          <div>
-            <div class="text-lg sm:text-xl font-extrabold tracking-tight text-[#ff9900] group-hover:text-amber-300 transition">Kasamade Market</div>
-            <div id="subBrandText" class="text-[11px] text-slate-300 -mt-0.5">कसमाडे सुपर स्टोअर</div>
-          </div>
-        </button>
-        <span id="roleBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40"></span>
-      </div>
-
-      <!-- Language Selector + Primary Navigation -->
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <select id="langSelect" onchange="changeLanguage(this.value)" aria-label="Language" class="bg-[#232f3e] text-white text-xs sm:text-sm font-semibold px-2.5 py-2 rounded-lg border border-slate-600 focus:outline-none focus:border-amber-400">
-          <option value="mr">मराठी</option>
-          <option value="hi">हिन्दी</option>
-          <option value="en">English</option>
-        </select>
-
-        <button type="button" id="nav-store" onclick="switchTab('store')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#ff9900] text-slate-950 transition">
-          <span data-i18n="navStore">स्टोअर</span>
-        </button>
-
-        <button type="button" id="nav-cart" onclick="switchTab('cart')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition">
-          <span data-i18n="navCart">कार्ट</span> (<span id="cartBadgeCount">0</span>)
-        </button>
-
-        <button type="button" id="nav-orders" onclick="switchTab('orders')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition">
-          <span data-i18n="navOrders">ऑर्डर्स</span>
-        </button>
-
-        <button type="button" id="nav-profile" onclick="switchTab('profile')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition">
-          <span data-i18n="navProfile">प्रोफाइल व KYC</span>
-        </button>
-
-        <button type="button" id="nav-seller" onclick="switchTab('seller')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition">
-          <span data-i18n="navSeller">दुकानदार</span>
-        </button>
-
-        <button type="button" id="nav-owner" onclick="switchTab('owner')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition">
-          <span data-i18n="navOwner">ओनर</span>
-        </button>
-
-        <button type="button" id="nav-settings" onclick="switchTab('settings')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition">
-          <span data-i18n="navSettings">सेटिंग्स</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Search & Sort Bar (Visible in Store) -->
-    <div id="searchContainer" class="bg-[#131921] px-3 sm:px-5 pb-3">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row gap-2">
-        <input id="searchInput" type="text" oninput="renderStore()" class="w-full rounded-xl bg-white text-slate-900 px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="वस्तू, शेतमाल किंवा दुकान शोधा..." />
-        <div class="flex gap-2 shrink-0">
-          <select id="sortSelect" onchange="renderStore()" aria-label="Sort products" class="rounded-xl bg-white text-slate-900 px-3 py-2.5 text-xs sm:text-sm font-semibold border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400">
-            <option value="popular">लोकप्रियता / Featured</option>
-            <option value="priceLow">किंमत: कमी ते जास्त</option>
-            <option value="priceHigh">किंमत: जास्त ते कमी</option>
-            <option value="ratingHigh">रेटिंग: सर्वोत्तम ★</option>
-          </select>
-          <button type="button" onclick="clearSearch()" class="px-4 py-2.5 rounded-xl bg-[#febd69] hover:bg-[#f3a847] text-slate-950 font-bold text-sm shrink-0">
-            <span data-i18n="clearBtn">साफ करा</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Category Bar (Visible in Store) -->
-    <div id="categoryBar" class="bg-[#232f3e] px-3 sm:px-5 py-2 border-t border-slate-700/70">
-      <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryChips"></div>
-    </div>
-  </header>
-
-  <!-- Main Content Area -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6">
-
-    <!-- 1. STORE VIEW -->
-    <section id="view-store" class="space-y-5">
-      <div class="rounded-2xl bg-gradient-to-r from-[#131921] via-[#1f3b2c] to-[#2e7d32] text-white p-5 sm:p-7 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-block text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-3 py-1 rounded-full" data-i18n="heroBadge">कसमाडे मेगा मार्केट</span>
-            <span class="inline-block text-xs font-bold bg-blue-500/25 text-blue-200 border border-blue-300/40 px-3 py-1 rounded-full">✓ Assured डील्स व जलद डिलिव्हरी</span>
-          </div>
-          <h1 class="text-xl sm:text-3xl font-extrabold" data-i18n="heroTitle">स्थानिक बाजार, शेतमाल आणि रोजच्या गरजेच्या वस्तू एकाच ठिकाणी</h1>
-          <p class="text-xs sm:text-sm text-slate-200 max-w-2xl" data-i18n="heroSub">व्हेरिफाइड दुकानदार, थेट शेतमाल भाव, त्वरित कार्ट आणि सुरक्षित ऑर्डर व्यवस्था.</p>
-        </div>
-        <div class="flex flex-wrap gap-2 shrink-0">
-          <button type="button" onclick="toggleWishlistFilter()" id="wishlistFilterBtn" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/25">
-            ♥ विशलिस्ट (<span id="wishlistCountBadge">0</span>)
-          </button>
-          <button type="button" onclick="switchTab('profile')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/25">
-            <span data-i18n="kycQuickBtn">KYC तपासा</span>
-          </button>
-          <button type="button" onclick="switchTab('cart')" class="px-4 py-2.5 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 text-xs sm:text-sm font-bold shadow">
-            <span data-i18n="goCartBtn">कार्ट पहा</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Product Grid -->
-      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-
-      <!-- Community Comments Wall -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-lg sm:text-xl font-bold text-slate-900" data-i18n="commWallTitle">कॉमेंट्स व अभिप्राय</h2>
-            <p class="text-xs text-slate-600" data-i18n="commWallSub">ग्राहक व दुकानदारांच्या कॉमेंट्स व प्रतिक्रिया पहा.</p>
-          </div>
-          <div class="flex items-center gap-2 text-xs font-bold">
-            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800">💬 <span id="totalCommentsCount">0</span></span>
-          </div>
-        </div>
-
-        <form id="commentForm" onsubmit="addComment(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-          <input id="commentAuthor" type="text" required placeholder="तुमचे नाव..." class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          <select id="commentTarget" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
-            <option value="Kasamade Market">Kasamade Market</option>
-          </select>
-          <input id="commentText" type="text" required placeholder="तुमची कॉमेंट किंवा प्रतिक्रिया लिहा..." class="sm:col-span-2 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          <div class="sm:col-span-4 flex justify-end">
-            <button type="submit" class="px-5 py-2 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-bold text-xs sm:text-sm shadow">
-              💬 कॉमेंट पोस्ट करा
-            </button>
-          </div>
-        </form>
-
-        <div id="communityFeedContainer" class="divide-y divide-slate-200"></div>
-      </div>
-    </section>
-
-    <!-- 2. CART & CHECKOUT VIEW -->
-    <section id="view-cart" class="hidden space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
-          <h2 class="text-xl font-bold mb-4" data-i18n="cartTitle">शॉपिंग कार्ट</h2>
-          <div id="cartItemsContainer" class="divide-y divide-slate-200"></div>
-        </div>
-
-        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 h-fit space-y-4">
-          <h3 class="text-lg font-bold" data-i18n="checkoutTitle">ऑर्डर चेकआउट</h3>
-          <div class="space-y-2 text-sm border-b border-slate-200 pb-3">
-            <div class="flex justify-between">
-              <span class="text-slate-600" data-i18n="subtotalLabel">एकूण वस्तू रक्कम</span>
-              <span id="cartSubtotal" class="font-bold">₹0</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-600" data-i18n="deliveryLabel">डिलिव्हरी शुल्क</span>
-              <span class="font-semibold text-emerald-700" data-i18n="freeLabel">मोफत</span>
-            </div>
-            <div class="flex justify-between text-base font-extrabold pt-2 border-t border-slate-100">
-              <span data-i18n="totalPayableLabel">देय एकूण रक्कम</span>
-              <span id="cartGrandTotal" class="text-[#b12704]">₹0</span>
-            </div>
-          </div>
-
-          <form id="checkoutForm" onsubmit="placeOrder(event)" class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblCustName">ग्राहकाचे नाव</label>
-              <input id="chkName" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblCustPhone">मोबाईल नंबर</label>
-              <input id="chkPhone" type="tel" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblCustAddress">डिलिव्हरी पत्ता</label>
-              <textarea id="chkAddress" rows="2" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblPayMode">पेमेंट पद्धत</label>
-              <select id="chkPayMode" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white">
-                <option value="COD">कॅश ऑन डिलिव्हरी (COD)</option>
-                <option value="UPI">UPI / QR पेमेंट</option>
-                <option value="Bank Transfer">बँक ट्रान्सफर</option>
-              </select>
-            </div>
-            <button type="submit" id="placeOrderBtn" class="w-full py-3 px-4 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-extrabold text-sm shadow">
-              <span data-i18n="placeOrderBtn">ऑर्डर निश्चित करा</span>
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. ORDERS VIEW -->
-    <section id="view-orders" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h2 class="text-xl font-bold" data-i18n="ordersTitle">ऑर्डर हिस्ट्री व स्थिती</h2>
-          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800" id="ordersCountBadge">0 Orders</span>
-        </div>
-        <div id="ordersListContainer" class="space-y-3"></div>
-      </div>
-    </section>
-
-    <!-- 4. PROFILE & KYC VIEW -->
-    <section id="view-profile" class="hidden space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-xl font-bold" data-i18n="profileTitle">प्रोफाइल व भूमिका (गिराईक / दुकानदार / ओनर)</h2>
-            <span id="kycStatusPill" class="text-xs font-bold px-3 py-1 rounded-full"></span>
-          </div>
-
-          <form id="profileForm" onsubmit="saveProfile(event)" class="space-y-3.5">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblRole">वापरकर्ता भूमिका</label>
-              <select id="profRole" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
-                <option value="customer" data-i18n="roleCustomer">गिराईक (ग्राहक)</option>
-                <option value="seller" data-i18n="roleSeller">दुकानदार (विक्रेता)</option>
-                <option value="owner" data-i18n="roleOwner">ओनर (प्लॅटफॉर्म मालक)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblName">पूर्ण नाव</label>
-              <input id="profName" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblPhone">मोबाईल नंबर</label>
-                <input id="profPhone" type="tel" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblShopName">दुकान / संस्थेचे नाव</label>
-                <input id="profShop" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblAddress">पत्ता</label>
-              <input id="profAddress" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-            </div>
-            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-bold text-sm shadow">
-              <span data-i18n="saveProfileBtn">प्रोफाइल सेव्ह करा</span>
-            </button>
-          </form>
-        </div>
-
-        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
-          <h2 class="text-xl font-bold" data-i18n="kycTitle">KYC पडताळणी (ओळख व बँक/दुकान तपशील)</h2>
-          <p class="text-xs text-slate-600" data-i18n="kycDesc">दुकानदार किंवा गिराईक खाते सुरक्षित व पूर्णपणे सक्रिय ठेवण्यासाठी KYC तपशील भरा.</p>
-
-          <form id="kycForm" onsubmit="submitKyc(event)" class="space-y-3.5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblDocType">दस्तऐवज प्रकार</label>
-                <select id="kycDocType" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
-                  <option value="Aadhaar">आधार कार्ड (Aadhaar)</option>
-                  <option value="PAN">पॅन कार्ड (PAN)</option>
-                  <option value="Udyam">उद्यम / शॉप लायसन्स</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblDocNum">दस्तऐवज क्रमांक</label>
-                <input id="kycDocNum" type="text" required placeholder="XXXX-XXXX-1234" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblBankAcc">बँक खाते क्रमांक</label>
-                <input id="kycBankAcc" type="text" required placeholder="00001234567890" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblIfsc">IFSC कोड</label>
-                <input id="kycIfsc" type="text" required placeholder="SBIN0001234" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblGst">GST / व्यवसाय नोंदणी (ऐच्छिक)</label>
-              <input id="kycGst" type="text" placeholder="27ABCDE1234F1Z5" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase" />
-            </div>
-            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow">
-              <span data-i18n="submitKycBtn">KYC सबमिट व व्हेरिफाय करा</span>
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. SELLER / DUKANDAR PANEL -->
-    <section id="view-seller" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="text-xl font-bold" data-i18n="sellerTitle">दुकानदार / विक्रेता पॅनेल</h2>
-            <p class="text-xs text-slate-600" data-i18n="sellerSub">नवीन वस्तू / शेतमाल जोडा, स्टॉक व किंमत व्यवस्थापित करा.</p>
-          </div>
-          <span id="sellerKycNotice" class="text-xs font-bold px-3 py-1.5 rounded-full"></span>
-        </div>
-
-        <form id="addProductForm" onsubmit="addProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdName">वस्तू / शेतमालाचे नाव</label>
-            <input id="prodName" type="text" required placeholder="उदा. सोयाबीन / देशी तूप" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdPrice">किंमत (₹)</label>
-            <input id="prodPrice" type="number" min="1" required placeholder="4500" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdUnit">एकक</label>
-            <input id="prodUnit" type="text" required value="प्रति क्विंटल" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdCat">कॅटेगरी</label>
-            <select id="prodCat" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
-              <option value="agriculture">शेतीमाल</option>
-              <option value="grocery">किराणा</option>
-              <option value="household">घरगुती</option>
-              <option value="electronics">इलेक्ट्रॉनिक्स व साधन</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdStock">स्टॉक संख्या</label>
-            <input id="prodStock" type="number" min="1" required value="25" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdIcon">इमोजी / चिन्ह</label>
-            <input id="prodIcon" type="text" maxlength="4" value="🌾" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          </div>
-          <div class="sm:col-span-2 lg:col-span-3">
-            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdDesc">सविस्तर वर्णन</label>
-            <input id="prodDesc" type="text" placeholder="गुणवत्ता, प्रत, पॅकिंग किंवा डिलिव्हरी माहिती..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          </div>
-          <div class="sm:col-span-2 lg:col-span-3 flex justify-end">
-            <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-bold text-sm shadow">
-              <span data-i18n="addProdBtn">स्टोअरमध्ये वस्तू जोडा</span>
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
-        <h3 class="text-lg font-bold mb-3" data-i18n="inventoryTitle">तुमच्या वस्तूंची यादी</h3>
-        <div id="sellerInventoryList" class="divide-y divide-slate-200"></div>
-      </div>
-    </section>
-
-    <!-- 6. OWNER / ADMIN PANEL -->
-    <section id="view-owner" class="hidden space-y-5">
-      <div id="ownerLockBox" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-300 max-w-md mx-auto space-y-4">
-        <div class="text-center space-y-1">
-          <div class="text-3xl">🔐</div>
-          <h2 class="text-xl font-extrabold text-slate-900">ओनर कंट्रोल लॉक</h2>
-          <p class="text-xs text-slate-600">ओनर पॅनेल उघडण्यासाठी PIN टाका.</p>
-        </div>
-        <form onsubmit="unlockOwnerPanel(event)" class="space-y-3">
-          <input id="ownerPinInput" type="password" required placeholder="ओनर PIN टाका" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-center font-bold tracking-widest" />
-          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-extrabold text-sm shadow">
-            ओनर पॅनेल अनलॉक करा
-          </button>
-        </form>
-      </div>
-
-      <div id="ownerDashboardBox" class="hidden bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-xl font-bold" data-i18n="ownerTitle">ओनर डॅशबोर्ड (महसूल, कमिशन व ऑर्डर नियंत्रण)</h2>
-            <p class="text-xs text-slate-600" data-i18n="ownerSub">पूर्ण प्लॅटफॉर्मची विक्री, कमिशन दर आणि ऑर्डर स्थिती नियंत्रित करा.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">✓ Owner Access</span>
-            <button type="button" onclick="lockOwnerPanel()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-bold">लॉक करा</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
-            <div class="text-xs font-semibold text-slate-500" data-i18n="kpiOrders">एकूण ऑर्डर्स</div>
-            <div id="kpiOrders" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-          </div>
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
-            <div class="text-xs font-semibold text-slate-500" data-i18n="kpiSales">एकूण विक्री</div>
-            <div id="kpiSales" class="text-2xl font-extrabold text-emerald-700 mt-1">₹0</div>
-          </div>
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
-            <div class="text-xs font-semibold text-slate-500" data-i18n="kpiCommission">ओनर कमिशन</div>
-            <div id="kpiCommission" class="text-2xl font-extrabold text-amber-600 mt-1">₹0</div>
-          </div>
-        </div>
-        <span id="kpiProducts" class="hidden">0</span>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="text-sm font-bold text-slate-900" data-i18n="commRateLabel">प्लॅटफॉर्म कमिशन दर (%)</div>
-              <div class="text-xs text-slate-600" data-i18n="commRateDesc">प्रत्येक नवीन ऑर्डरवर लागू होणारे कमिशन टक्केवारीत सेट करा.</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <input id="ownerCommInput" type="number" min="0" max="50" step="0.5" class="w-24 rounded-xl border border-amber-400 bg-white px-3 py-2 text-sm font-bold" />
-              <button type="button" onclick="saveCommissionRate()" class="px-4 py-2 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-bold text-sm">
-                <span data-i18n="saveBtn">सेव्ह करा</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="text-sm font-bold text-slate-900">ओनर PIN बदला</div>
-              <div class="text-xs text-slate-600">नवीन ४-अंकी किंवा अधिक अंकी पिन सेट करा.</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <input id="newOwnerPinInput" type="password" placeholder="नवीन PIN" class="w-28 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold" />
-              <button type="button" onclick="updateOwnerPin()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
-                अपडेट
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <h3 class="text-lg font-bold mb-3" data-i18n="manageOrdersTitle">ऑर्डर स्थिती बदला</h3>
-          <div id="ownerOrdersContainer" class="space-y-2.5"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. ALL SETTINGS VIEW -->
-    <section id="view-settings" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
-        <h2 class="text-xl font-bold" data-i18n="allSettingsTitle">ऑल सेटिंग्स (भाषा, सूचना, डेमो डेटा व रीसेट)</h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="rounded-xl border border-slate-200 p-4 space-y-2">
-            <div class="text-sm font-bold" data-i18n="setLangTitle">ॲपची भाषा निवडा</div>
-            <p class="text-xs text-slate-600" data-i18n="setLangDesc">मराठी, हिन्दी किंवा English मध्ये संपूर्ण इंटरफेस बदला.</p>
-            <select id="settingsLangSelect" onchange="changeLanguage(this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
-              <option value="mr">मराठी</option>
-              <option value="hi">हिन्दी</option>
-              <option value="en">English</option>
-            </select>
-          </div>
-
-          <div class="rounded-xl border border-slate-200 p-4 space-y-3">
-            <div class="text-sm font-bold" data-i18n="setPrefTitle">सूचना व स्टोअर प्राधान्ये</div>
-            <label class="flex items-center justify-between gap-2 text-xs sm:text-sm cursor-pointer">
-              <span data-i18n="setNotifyLabel">ऑर्डर व KYC सूचना दाखवा</span>
-              <input id="prefNotify" type="checkbox" onchange="savePreferences()" class="w-4 h-4 accent-amber-500" />
-            </label>
-            <label class="flex items-center justify-between gap-2 text-xs sm:text-sm cursor-pointer">
-              <span data-i18n="setKycStrictLabel">केवळ KYC पूर्ण असलेल्या विक्रेत्यांना प्राधान्य</span>
-              <input id="prefKycStrict" type="checkbox" onchange="savePreferences()" class="w-4 h-4 accent-amber-500" />
-            </label>
-          </div>
-        </div>
-
-        <div class="rounded-xl bg-rose-50 border border-rose-200 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <div class="text-sm font-bold text-rose-900" data-i18n="resetTitle">स्टोअर डेटा रीसेट करा</div>
-            <div class="text-xs text-rose-700" data-i18n="resetDesc">मूळ डेमो वस्तू पुन्हा लोड करा किंवा सर्व स्थानिक डेटा स्वच्छ करा.</div>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="restoreDefaultCatalog()" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-100 text-rose-900 border border-rose-300 text-xs sm:text-sm font-bold">
-              <span data-i18n="restoreCatalogBtn">डेमो वस्तू रिस्टोर करा</span>
-            </button>
-            <button type="button" onclick="resetAllData()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold">
-              <span data-i18n="clearAllDataBtn">सर्व डेटा रीसेट</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Product Detail Modal -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/65 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 relative">
-      <button type="button" onclick="closeProductModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
-      <div id="modalContent"></div>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE = {
-      lang: "km_v2_lang",
-      products: "km_v2_products",
-      cart: "km_v2_cart",
-      orders: "km_v2_orders",
-      profile: "km_v2_profile",
-      kyc: "km_v2_kyc",
-      commission: "km_v2_commission",
-      prefs: "km_v2_prefs",
-      comments: "km_v3_comments",
-      ownerPin: "km_v3_owner_pin",
-      wishlist: "km_v3_wishlist"
-    };
-
-    let isOwnerUnlocked = false;
-    let onlyWishlistView = false;
-
-    const I18N = {
-      mr: {
-        subBrand: "कसमाडे सुपर स्टोअर",
-        navStore: "स्टोअर",
-        navCart: "कार्ट",
-        navOrders: "ऑर्डर्स",
-        navProfile: "प्रोफाइल व KYC",
-        navSeller: "दुकानदार",
-        navOwner: "ओनर",
-        navSettings: "सेटिंग्स",
-        searchPlaceholder: "वस्तू, शेतमाल किंवा दुकान शोधा...",
-        clearBtn: "साफ करा",
-        heroBadge: "कसमाडे मेगा मार्केट",
-        heroTitle: "स्थानिक बाजार, शेतमाल आणि रोजच्या गरजेच्या वस्तू एकाच ठिकाणी",
-        heroSub: "व्हेरिफाइड दुकानदार, थेट शेतमाल भाव, त्वरित कार्ट आणि सुरक्षित ऑर्डर व्यवस्था.",
-        kycQuickBtn: "KYC तपासा",
-        goCartBtn: "कार्ट पहा",
-        addToCart: "कार्टमध्ये टाका",
-        buyNow: "आत्ता खरेदी करा",
-        stockText: "उपलब्ध स्टॉक",
-        cartTitle: "शॉपिंग कार्ट",
-        checkoutTitle: "ऑर्डर चेकआउट",
-        subtotalLabel: "एकूण वस्तू रक्कम",
-        deliveryLabel: "डिलिव्हरी शुल्क",
-        freeLabel: "मोफत",
-        totalPayableLabel: "देय एकूण रक्कम",
-        lblCustName: "ग्राहकाचे नाव",
-        lblCustPhone: "मोबाईल नंबर",
-        lblCustAddress: "डिलिव्हरी पत्ता",
-        lblPayMode: "पेमेंट पद्धत",
-        placeOrderBtn: "ऑर्डर निश्चित करा",
-        ordersTitle: "ऑर्डर हिस्ट्री व स्थिती",
-        profileTitle: "प्रोफाइल व भूमिका (गिराईक / दुकानदार / ओनर)",
-        lblRole: "वापरकर्ता भूमिका",
-        roleCustomer: "गिराईक (ग्राहक)",
-        roleSeller: "दुकानदार (विक्रेता)",
-        roleOwner: "ओनर (प्लॅटफॉर्म मालक)",
-        lblName: "पूर्ण नाव",
-        lblPhone: "मोबाईल नंबर",
-        lblShopName: "दुकान / संस्थेचे नाव",
-        lblAddress: "पत्ता",
-        saveProfileBtn: "प्रोफाइल सेव्ह करा",
-        kycTitle: "KYC पडताळणी (ओळख व बँक/दुकान तपशील)",
-        kycDesc: "दुकानदार किंवा गिराईक खाते सुरक्षित व पूर्णपणे सक्रिय ठेवण्यासाठी KYC तपशील भरा.",
-        lblDocType: "दस्तऐवज प्रकार",
-        lblDocNum: "दस्तऐवज क्रमांक",
-        lblBankAcc: "बँक खाते क्रमांक",
-        lblIfsc: "IFSC कोड",
-        lblGst: "GST / व्यवसाय नोंदणी (ऐच्छिक)",
-        submitKycBtn: "KYC सबमिट व व्हेरिफाय करा",
-        sellerTitle: "दुकानदार / विक्रेता पॅनेल",
-        sellerSub: "नवीन वस्तू / शेतमाल जोडा, स्टॉक व किंमत व्यवस्थापित करा.",
-        lblProdName: "वस्तू / शेतमालाचे नाव",
-        lblProdPrice: "किंमत (₹)",
-        lblProdUnit: "एकक",
-        lblProdCat: "कॅटेगरी",
-        lblProdStock: "स्टॉक संख्या",
-        lblProdIcon: "इमोजी / चिन्ह",
-        lblProdDesc: "सविस्तर वर्णन",
-        addProdBtn: "स्टोअरमध्ये वस्तू जोडा",
-        inventoryTitle: "तुमच्या वस्तूंची यादी",
-        ownerTitle: "ओनर डॅशबोर्ड (महसूल, कमिशन व ऑर्डर नियंत्रण)",
-        ownerSub: "पूर्ण प्लॅटफॉर्मची विक्री, कमिशन दर आणि ऑर्डर स्थिती नियंत्रित करा.",
-        kpiOrders: "एकूण ऑर्डर्स",
-        kpiSales: "एकूण विक्री",
-        kpiCommission: "ओनर कमिशन",
-        commRateLabel: "प्लॅटफॉर्म कमिशन दर (%)",
-        commRateDesc: "प्रत्येक नवीन ऑर्डरवर लागू होणारे कमिशन टक्केवारीत सेट करा.",
-        saveBtn: "सेव्ह करा",
-        manageOrdersTitle: "ऑर्डर स्थिती बदला",
-        allSettingsTitle: "ऑल सेटिंग्स (भाषा, सूचना, डेमो डेटा व रीसेट)",
-        setLangTitle: "ॲपची भाषा निवडा",
-        setLangDesc: "मराठी, हिन्दी किंवा English मध्ये संपूर्ण इंटरफेस बदला.",
-        setPrefTitle: "सूचना व स्टोअर प्राधान्ये",
-        setNotifyLabel: "ऑर्डर व KYC सूचना दाखवा",
-        setKycStrictLabel: "केवळ KYC पूर्ण असलेल्या विक्रेत्यांना प्राधान्य",
-        resetTitle: "स्टोअर डेटा रीसेट करा",
-        resetDesc: "मूळ डेमो वस्तू पुन्हा लोड करा किंवा सर्व स्थानिक डेटा स्वच्छ करा.",
-        restoreCatalogBtn: "डेमो वस्तू रिस्टोर करा",
-        clearAllDataBtn: "सर्व डेटा रीसेट",
-        commWallTitle: "कॉमेंट्स व अभिप्राय",
-        commWallSub: "ग्राहक व दुकानदारांच्या कॉमेंट्स व प्रतिक्रिया पहा."
-      },
-      hi: {
-        subBrand: "कसमाडे सुपर स्टोर",
-        navStore: "स्टोर",
-        navCart: "कार्ट",
-        navOrders: "ऑर्डर्स",
-        navProfile: "प्रोफाइल व KYC",
-        navSeller: "दुकानदार",
-        navOwner: "ओनर",
-        navSettings: "सेटिंग्स",
-        searchPlaceholder: "सामान, फसल या दुकान खोजें...",
-        clearBtn: "साफ़ करें",
-        heroBadge: "कसमाडे मेगा मार्केट",
-        heroTitle: "स्थानीय बाज़ार, कृषि उपज और दैनिक ज़रूरत का सामान एक ही जगह",
-        heroSub: "सत्यापित दुकानदार, सीधे मंडी भाव, तुरंत कार्ट और सुरक्षित ऑर्डर व्यवस्था.",
-        kycQuickBtn: "KYC जांचें",
-        goCartBtn: "कार्ट देखें",
-        addToCart: "कार्ट में डालें",
-        buyNow: "अभी खरीदें",
-        stockText: "उपलब्ध स्टॉक",
-        cartTitle: "शॉपिंग कार्ट",
-        checkoutTitle: "ऑर्डर चेकआउट",
-        subtotalLabel: "कुल वस्तु राशि",
-        deliveryLabel: "डिलीवरी शुल्क",
-        freeLabel: "निःशुल्क",
-        totalPayableLabel: "कुल देय राशि",
-        lblCustName: "ग्राहक का नाम",
-        lblCustPhone: "मोबाइल नंबर",
-        lblCustAddress: "डिलीवरी पता",
-        lblPayMode: "भुगतान माध्यम",
-        placeOrderBtn: "ऑर्डर पक्का करें",
-        ordersTitle: "ऑर्डर हिस्ट्री व स्थिति",
-        profileTitle: "प्रोफाइल व भूमिका (ग्राहक / दुकानदार / ओनर)",
-        lblRole: "उपयोगकर्ता भूमिका",
-        roleCustomer: "ग्राहक",
-        roleSeller: "दुकानदार (विक्रेता)",
-        roleOwner: "ओनर (प्लेटफ़ॉर्म मालिक)",
-        lblName: "पूरा नाम",
-        lblPhone: "मोबाइल नंबर",
-        lblShopName: "दुकान / संस्था का नाम",
-        lblAddress: "पता",
-        saveProfileBtn: "प्रोफाइल सहेजें",
-        kycTitle: "KYC सत्यापन (पहचान व बैंक/दुकान विवरण)",
-        kycDesc: "दुकानदार या ग्राहक खाता सुरक्षित रखने के लिए KYC विवरण भरें.",
-        lblDocType: "दस्तावेज़ प्रकार",
-        lblDocNum: "दस्तावेज़ नंबर",
-        lblBankAcc: "बैंक खाता नंबर",
-        lblIfsc: "IFSC कोड",
-        lblGst: "GST / व्यवसाय पंजीकरण (वैकल्पिक)",
-        submitKycBtn: "KYC जमा व सत्यापित करें",
-        sellerTitle: "दुकानदार / विक्रेता पैनल",
-        sellerSub: "नई वस्तु / फसल जोड़ें, स्टॉक व कीमत प्रबंधित करें.",
-        lblProdName: "वस्तु / फसल का नाम",
-        lblProdPrice: "कीमत (₹)",
-        lblProdUnit: "इकाई",
-        lblProdCat: "श्रेणी",
-        lblProdStock: "स्टॉक मात्रा",
-        lblProdIcon: "इमोजी / चिह्न",
-        lblProdDesc: "विस्तृत विवरण",
-        addProdBtn: "स्टोर में वस्तु जोड़ें",
-        inventoryTitle: "आपकी वस्तुओं की सूची",
-        ownerTitle: "ओनर डैशबोर्ड (आय, कमीशन व ऑर्डर नियंत्रण)",
-        ownerSub: "पूरे प्लेटफ़ॉर्म की बिक्री, कमीशन दर और ऑर्डर स्थिति नियंत्रित करें.",
-        kpiOrders: "कुल ऑर्डर्स",
-        kpiSales: "कुल बिक्री",
-        kpiCommission: "ओनर कमीशन",
-        commRateLabel: "प्लेटफ़ॉर्म कमीशन दर (%)",
-        commRateDesc: "प्रत्येक नए ऑर्डर पर लागू कमीशन प्रतिशत सेट करें.",
-        saveBtn: "सहेजें",
-        manageOrdersTitle: "ऑर्डर स्थिति बदलें",
-        allSettingsTitle: "ऑल सेटिंग्स (भाषा, सूचना, डेमो डेटा व रीसेट)",
-        setLangTitle: "ऐप की भाषा चुनें",
-        setLangDesc: "मराठी, हिन्दी या English में पूरा इंटरफ़ेस बदलें.",
-        setPrefTitle: "सूचना व स्टोर प्राथमिकताएं",
-        setNotifyLabel: "ऑर्डर व KYC सूचना दिखाएं",
-        setKycStrictLabel: "केवल KYC पूर्ण विक्रेताओं को प्राथमिकता",
-        resetTitle: "स्टोअर डेटा रीसेट करें",
-        resetDesc: "मूल डेमो वस्तुएं फिर लोड करें या स्थानीय डेटा साफ़ करें.",
-        restoreCatalogBtn: "डेमो वस्तुएं रीस्टोर करें",
-        clearAllDataBtn: "सारा डेटा रीसेट",
-        commWallTitle: "कमेंट्स व प्रतिक्रिया",
-        commWallSub: "ग्राहकों और दुकानदारों के कमेंट्स देखें."
-      },
-      en: {
-        subBrand: "Kasamade Super Store",
-        navStore: "Store",
-        navCart: "Cart",
-        navOrders: "Orders",
-        navProfile: "Profile & KYC",
-        navSeller: "Seller",
-        navOwner: "Owner",
-        navSettings: "Settings",
-        searchPlaceholder: "Search products, farm produce or shops...",
-        clearBtn: "Clear",
-        heroBadge: "Kasamade Mega Market",
-        heroTitle: "Local Bazaar, Farm Produce & Daily Essentials in One Place",
-        heroSub: "Verified sellers, direct produce pricing, quick cart & reliable order tracking.",
-        kycQuickBtn: "Check KYC",
-        goCartBtn: "View Cart",
-        addToCart: "Add to Cart",
-        buyNow: "Buy Now",
-        stockText: "In Stock",
-        cartTitle: "Shopping Cart",
-        checkoutTitle: "Order Checkout",
-        subtotalLabel: "Items Subtotal",
-        deliveryLabel: "Delivery Fee",
-        freeLabel: "FREE",
-        totalPayableLabel: "Total Payable",
-        lblCustName: "Customer Name",
-        lblCustPhone: "Mobile Number",
-        lblCustAddress: "Delivery Address",
-        lblPayMode: "Payment Method",
-        placeOrderBtn: "Place Order",
-        ordersTitle: "Order History & Status",
-        profileTitle: "Profile & Role (Customer / Seller / Owner)",
-        lblRole: "User Role",
-        roleCustomer: "Customer",
-        roleSeller: "Seller (Shopkeeper)",
-        roleOwner: "Owner (Platform Owner)",
-        lblName: "Full Name",
-        lblPhone: "Mobile Number",
-        lblShopName: "Shop / Business Name",
-        lblAddress: "Address",
-        saveProfileBtn: "Save Profile",
-        kycTitle: "KYC Verification (Identity & Bank/Shop Details)",
-        kycDesc: "Complete KYC details to keep your seller or customer account verified.",
-        lblDocType: "Document Type",
-        lblDocNum: "Document Number",
-        lblBankAcc: "Bank Account Number",
-        lblIfsc: "IFSC Code",
-        lblGst: "GST / Registration (Optional)",
-        submitKycBtn: "Submit & Verify KYC",
-        sellerTitle: "Seller / Shopkeeper Panel",
-        sellerSub: "Add new products or farm produce, manage stock & pricing.",
-        lblProdName: "Product / Produce Name",
-        lblProdPrice: "Price (₹)",
-        lblProdUnit: "Unit",
-        lblProdCat: "Category",
-        lblProdStock: "Stock Quantity",
-        lblProdIcon: "Emoji / Icon",
-        lblProdDesc: "Detailed Description",
-        addProdBtn: "Add Product to Store",
-        inventoryTitle: "Your Product Inventory",
-        ownerTitle: "Owner Dashboard (Revenue, Commission & Orders)",
-        ownerSub: "Control platform sales, commission rate & order status.",
-        kpiOrders: "Total Orders",
-        kpiSales: "Total Sales",
-        kpiCommission: "Owner Commission",
-        commRateLabel: "Platform Commission Rate (%)",
-        commRateDesc: "Set commission percentage applied on each new order.",
-        saveBtn: "Save",
-        manageOrdersTitle: "Manage Order Status",
-        allSettingsTitle: "All Settings (Language, Alerts, Demo Data & Reset)",
-        setLangTitle: "Choose App Language",
-        setLangDesc: "Switch interface across Marathi, Hindi or English.",
-        setPrefTitle: "Notifications & Store Preferences",
-        setNotifyLabel: "Show order & KYC toast alerts",
-        setKycStrictLabel: "Prioritize KYC-verified sellers",
-        resetTitle: "Reset Store Data",
-        resetDesc: "Restore default catalog or clear local storage data.",
-        restoreCatalogBtn: "Restore Demo Items",
-        clearAllDataBtn: "Reset All Data",
-        commWallTitle: "Comments & Feedback",
-        commWallSub: "Read and post comments from buyers and sellers."
-      }
-    };
-
-    const CATEGORIES = [
-      { id: "all", mr: "सर्व", hi: "सभी", en: "All" },
-      { id: "agriculture", mr: "शेतीमाल", hi: "कृषि उपज", en: "Agriculture" },
-      { id: "grocery", mr: "किराणा", hi: "किराना", en: "Grocery" },
-      { id: "household", mr: "घरगुती", hi: "घरेलू", en: "Household" },
-      { id: "electronics", mr: "इलेक्ट्रॉनिक्स व साधन", hi: "इलेक्ट्रॉनिक्स व उपकरण", en: "Electronics & Tools" }
-    ];
-
-    const DEFAULT_PRODUCTS = [
-      { id: 101, name: "कांदा (उत्तम प्रत)", price: 1850, unit: "प्रति क्विंटल", category: "agriculture", stock: 60, icon: "🧅", seller: "कसमाडे शेतकरी गट", rating: 4.6, desc: "चांगल्या प्रतीचा साठवणूकयोग्य लाल कांदा, थेट शेतकऱ्यांकडून." },
-      { id: 102, name: "कापूस (लांब धागा)", price: 7250, unit: "प्रति क्विंटल", category: "agriculture", stock: 40, icon: "☁️", seller: "कसमाडे ॲग्रो ट्रेडर्स", rating: 4.8, desc: "स्वच्छ व कोरडा उत्तम प्रतीचा कापूस, वजन अचूक." },
-      { id: 103, name: "मका (पिवळा मका)", price: 2150, unit: "प्रति क्विंटल", category: "agriculture", stock: 85, icon: "🌽", seller: "कसमाडे शेतकरी गट", rating: 4.5, desc: "पोल्ट्री, पशुखाद्य व प्रक्रिया उद्योगासाठी दर्जेदार मका." },
-      { id: 104, name: "इंद्रायणी तांदूळ", price: 68, unit: "प्रति किलो", category: "grocery", stock: 120, icon: "🍚", seller: "लक्ष्मी किराणा मार्ट", rating: 4.7, desc: "सुगंधी व मऊ भातासाठी प्रसिद्ध इंद्रायणी तांदूळ पॅक." },
-      { id: 105, name: "शेंगदाणा तेल (घाण्याचे)", price: 170, unit: "प्रति लिटर", category: "grocery", stock: 50, icon: "🫗", seller: "कसमाडे ऑईल मिल", rating: 4.9, desc: "शुद्ध लाकडी घाण्याचे शेंगदाणा तेल, कोणतीही भेसळ नाही." },
-      { id: 106, name: "वॉशिंग पावडर व साबण कॉम्बो", price: 145, unit: "प्रति पॅक", category: "household", stock: 75, icon: "🧴", seller: "ग्रामीण होम मार्ट", rating: 4.4, desc: "रोजच्या कपडे धुण्यासाठी व घरगुती वापरासाठी बचत पॅक." },
-      { id: 107, name: "LED सोलर टॉर्च व बल्ब", price: 320, unit: "प्रति नग", category: "electronics", stock: 35, icon: "🔦", seller: "कसमाडे इलेक्ट्रिकल्स", rating: 4.5, desc: "लांब बॅटरी बॅकअप असलेली रिचार्जेबल व सोलर लाईट." },
-      { id: 108, name: "तूर डाळ (अनपॉलिश)", price: 148, unit: "प्रति किलो", category: "grocery", stock: 90, icon: "🫘", seller: "लक्ष्मी किराणा मार्ट", rating: 4.6, desc: "लवकर शिजणारी व चविष्ट अनपॉलिश तूर डाळ." }
-    ];
-
-    const DEFAULT_PROFILE = {
-      role: "customer",
-      name: "",
-      phone: "",
-      shop: "Kasamade Market",
-      address: ""
-    };
-
-    const DEFAULT_KYC = {
-      verified: false,
-      docType: "Aadhaar",
-      docNum: "",
-      bankAcc: "",
-      ifsc: "",
-      gst: ""
-    };
-
-    const DEFAULT_PREFS = {
-      notify: true,
-      kycStrict: false
-    };
-
-    const DEFAULT_COMMENTS = [
-      { id: 1, author: "संतोष पाटील", target: "कांदा (उत्तम प्रत)", text: "कांद्याची प्रत छान आहे, भावही योग्य वाटला.", createdAt: "आज" },
-      { id: 2, author: "मनीषा देशमुख", target: "शेंगदाणा तेल (घाण्याचे)", text: "तेलाचा सुगंध आणि गुणवत्ता खूप चांगली आहे.", createdAt: "आज" }
-    ];
-
-    let state = {
-      tab: "store",
-      category: "all"
-    };
-
-    function readJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    function writeJSON(key, value) {
-      localStorage.setItem(key, JSON.stringify(value));
-    }
-
-    function esc(str) {
-      return String(str ?? "").replace(/[&<>"']/g, ch => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[ch]));
-    }
-
-    function getLang() {
-      const l = localStorage.getItem(STORAGE.lang);
-      return ["mr", "hi", "en"].includes(l) ? l : "mr";
-    }
-
-    function t(key) {
-      const lang = getLang();
-      return (I18N[lang] && I18N[lang][key]) || I18N.mr[key] || key;
-    }
-
-    function showToast(msg) {
-      const prefs = readJSON(STORAGE.prefs, DEFAULT_PREFS);
-      if (prefs.notify === false) return;
-      const box = document.getElementById("toastBox");
-      const txt = document.getElementById("toastText");
-      if (!box || !txt) return;
-      txt.textContent = msg;
-      box.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        box.classList.add("hidden");
-      }, 3200);
-    }
-
-    function hideToast() {
-      document.getElementById("toastBox").classList.add("hidden");
-    }
-
-    function ensureInitialData() {
-      if (!localStorage.getItem(STORAGE.products)) writeJSON(STORAGE.products, DEFAULT_PRODUCTS);
-      if (!localStorage.getItem(STORAGE.cart)) writeJSON(STORAGE.cart, []);
-      if (!localStorage.getItem(STORAGE.orders)) writeJSON(STORAGE.orders, []);
-      if (!localStorage.getItem(STORAGE.profile)) writeJSON(STORAGE.profile, DEFAULT_PROFILE);
-      if (!localStorage.getItem(STORAGE.kyc)) writeJSON(STORAGE.kyc, DEFAULT_KYC);
-      if (!localStorage.getItem(STORAGE.commission)) localStorage.setItem(STORAGE.commission, "5");
-      if (!localStorage.getItem(STORAGE.prefs)) writeJSON(STORAGE.prefs, DEFAULT_PREFS);
-      if (!localStorage.getItem(STORAGE.comments)) writeJSON(STORAGE.comments, DEFAULT_COMMENTS);
-      if (!localStorage.getItem(STORAGE.ownerPin)) localStorage.setItem(STORAGE.ownerPin, "7560");
-      if (!localStorage.getItem(STORAGE.wishlist)) writeJSON(STORAGE.wishlist, []);
-    }
-
-    function changeLanguage(lang) {
-      if (!["mr", "hi", "en"].includes(lang)) lang = "mr";
-      localStorage.setItem(STORAGE.lang, lang);
-      document.documentElement.lang = lang;
-      document.getElementById("langSelect").value = lang;
-      const sSel = document.getElementById("settingsLangSelect");
-      if (sSel) sSel.value = lang;
-      applyTranslations();
-      renderCategories();
-      updateRoleBadge();
-      renderStore();
-      if (state.tab === "cart") renderCart();
-      if (state.tab === "orders") renderOrders();
-      if (state.tab === "seller") renderSeller();
-      if (state.tab === "owner") renderOwner();
-      showToast("भाषा अपडेट झाली.");
-    }
-
-    function applyTranslations() {
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        el.textContent = t(key);
-      });
-      document.getElementById("subBrandText").textContent = t("subBrand");
-      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
-    }
-
-    function updateRoleBadge() {
-      const prof = readJSON(STORAGE.profile, DEFAULT_PROFILE);
-      const badge = document.getElementById("roleBadge");
-      const roleMap = {
-        customer: t("roleCustomer"),
-        seller: t("roleSeller"),
-        owner: t("roleOwner")
-      };
-      badge.textContent = roleMap[prof.role] || t("roleCustomer");
-    }
-
-    function switchTab(tabName) {
-      state.tab = tabName;
-      const tabs = ["store", "cart", "orders", "profile", "seller", "owner", "settings"];
-      tabs.forEach(tName => {
-        const view = document.getElementById("view-" + tName);
-        const navBtn = document.getElementById("nav-" + tName);
-        if (view) view.classList.toggle("hidden", tName !== tabName);
-        if (navBtn) {
-          if (tName === tabName) {
-            navBtn.className = "nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#ff9900] text-slate-950 transition";
-          } else {
-            navBtn.className = "nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition";
-          }
-        }
-      });
-
-      const isStore = tabName === "store";
-      document.getElementById("searchContainer").classList.toggle("hidden", !isStore);
-      document.getElementById("categoryBar").classList.toggle("hidden", !isStore);
-
-      if (tabName === "store") {
-        renderStore();
-        renderCommunityFeed();
-      }
-      if (tabName === "cart") renderCart();
-      if (tabName === "orders") renderOrders();
-      if (tabName === "profile") renderProfileAndKyc();
-      if (tabName === "seller") renderSeller();
-      if (tabName === "owner") renderOwner();
-      if (tabName === "settings") renderSettings();
-    }
-
-    function renderCategories() {
-      const lang = getLang();
-      const container = document.getElementById("categoryChips");
-      container.innerHTML = CATEGORIES.map(cat => {
-        const active = state.category === cat.id;
-        const label = cat[lang] || cat.mr;
-        return `
-          <button type="button" onclick="selectCategory('${cat.id}')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
-            active ? "bg-[#ff9900] text-slate-950 font-bold" : "bg-[#37475a] hover:bg-[#48576b] text-white"
-          }">${esc(label)}</button>
-        `;
-      }).join("");
-    }
-
-    function selectCategory(catId) {
-      state.category = catId;
-      renderCategories();
-      renderStore();
-    }
-
-    function clearSearch() {
-      document.getElementById("searchInput").value = "";
-      document.getElementById("sortSelect").value = "popular";
-      onlyWishlistView = false;
-      updateWishlistFilterUI();
-      renderStore();
-    }
-
-    function toggleWishlist(productId, event) {
-      if (event) event.stopPropagation();
-      let list = readJSON(STORAGE.wishlist, []);
-      if (list.includes(productId)) {
-        list = list.filter(id => id !== productId);
-        showToast("विशलिस्टमधून काढले.");
-      } else {
-        list.push(productId);
-        showToast("विशलिस्टमध्ये सेव्ह केले ♥");
-      }
-      writeJSON(STORAGE.wishlist, list);
-      updateWishlistBadge();
-      renderStore();
-    }
-
-    function updateWishlistBadge() {
-      const list = readJSON(STORAGE.wishlist, []);
-      const el = document.getElementById("wishlistCountBadge");
-      if (el) el.textContent = list.length;
-    }
-
-    function toggleWishlistFilter() {
-      onlyWishlistView = !onlyWishlistView;
-      updateWishlistFilterUI();
-      renderStore();
-    }
-
-    function updateWishlistFilterUI() {
-      const btn = document.getElementById("wishlistFilterBtn");
-      if (!btn) return;
-      if (onlyWishlistView) {
-        btn.className = "px-4 py-2.5 rounded-xl bg-rose-500 text-white text-xs sm:text-sm font-bold shadow";
-      } else {
-        btn.className = "px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/25";
-      }
-    }
-
-    function getCategoryLabel(catId) {
-      const lang = getLang();
-      const found = CATEGORIES.find(c => c.id === catId);
-      return found ? (found[lang] || found.mr) : catId;
-    }
-
-    function renderStore() {
-      const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS);
-      const prefs = readJSON(STORAGE.prefs, DEFAULT_PREFS);
-      const wishlist = readJSON(STORAGE.wishlist, []);
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const sortBy = (document.getElementById("sortSelect") && document.getElementById("sortSelect").value) || "popular";
-
-      let filtered = products.filter(p => {
-        const matchCat = state.category === "all" || p.category === state.category;
-        const matchWish = !onlyWishlistView || wishlist.includes(p.id);
-        const matchQuery = !q ||
-          p.name.toLowerCase().includes(q) ||
-          p.seller.toLowerCase().includes(q) ||
-          (p.desc || "").toLowerCase().includes(q);
-        return matchCat && matchWish && matchQuery;
-      });
-
-      if (sortBy === "priceLow") {
-        filtered = [...filtered].sort((a, b) => Number(a.price) - Number(b.price));
-      } else if (sortBy === "priceHigh") {
-        filtered = [...filtered].sort((a, b) => Number(b.price) - Number(a.price));
-      } else if (sortBy === "ratingHigh") {
-        filtered = [...filtered].sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0));
-      } else if (prefs.kycStrict) {
-        const kyc = readJSON(STORAGE.kyc, DEFAULT_KYC);
-        if (kyc.verified) {
-          filtered = [...filtered].sort((a, b) => (b.rating || 0) - (a.rating || 0));
-        }
-      }
-
-      const grid = document.getElementById("productGrid");
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-600 font-medium">कोणतीही जुळणारी वस्तू सापडली नाही.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => {
-        const isWished = wishlist.includes(p.id);
-        const mrp = Math.round(Number(p.price) * 1.18);
-        const discountPct = Math.max(5, Math.round(((mrp - Number(p.price)) / mrp) * 100));
-        return `
-        <article class="bg-white rounded-2xl p-4 shadow-sm hover:shadow-md transition border border-slate-200 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">✓ Assured</span>
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-700 text-white">★ ${esc(p.rating || 4.5)}</span>
-                <button type="button" onclick="toggleWishlist(${p.id}, event)" aria-label="Wishlist" class="text-base leading-none px-1.5 py-0.5 rounded-full hover:bg-rose-50 ${isWished ? "text-rose-600" : "text-slate-400"}">
-                  ${isWished ? "♥" : "♡"}
-                </button>
-              </div>
-            </div>
-
-            <div onclick="openProductModal(${p.id})" class="cursor-pointer rounded-xl bg-slate-50 border border-slate-100 py-6 text-center text-5xl mb-3 select-none">
-              ${esc(p.icon || "🛒")}
-            </div>
-
-            <h3 onclick="openProductModal(${p.id})" class="cursor-pointer font-bold text-base text-slate-900 hover:text-amber-700 line-clamp-2">${esc(p.name)}</h3>
-            <p class="text-xs text-slate-500 mt-0.5">${esc(p.seller)} • <span class="text-slate-600 font-medium">${esc(getCategoryLabel(p.category))}</span></p>
-            <p class="text-xs text-emerald-700 font-semibold mt-1">${t("stockText")}: ${esc(p.stock)} ${esc(p.unit)} • ७ दिवस रिटर्न/बदली</p>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
-            <div class="flex items-baseline flex-wrap gap-2">
-              <span class="text-xl font-extrabold text-[#b12704]">₹${Number(p.price).toLocaleString("en-IN")}</span>
-              <span class="text-xs line-through text-slate-400">₹${mrp.toLocaleString("en-IN")}</span>
-              <span class="text-xs font-bold text-emerald-700">${discountPct}% सूट</span>
-              <span class="text-xs text-slate-500">/ ${esc(p.unit)}</span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="addToCart(${p.id}, false)" class="py-2 px-2.5 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] text-slate-950 font-bold text-xs border border-amber-300">
-                ${t("addToCart")}
-              </button>
-              <button type="button" onclick="addToCart(${p.id}, true)" class="py-2 px-2.5 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-extrabold text-xs">
-                ${t("buyNow")}
-              </button>
-            </div>
-          </div>
-        </article>
-      `;
-      }).join("");
-      syncCommentTargetOptions(products);
-    }
-
-    function syncCommentTargetOptions(products) {
-      const sel = document.getElementById("commentTarget");
-      if (!sel) return;
-      const prev = sel.value || "Kasamade Market";
-      sel.innerHTML = `<option value="Kasamade Market">Kasamade Market</option>` +
-        products.map(p => `<option value="${esc(p.name)}">${esc(p.name)}</option>`).join("");
-      sel.value = Array.from(sel.options).some(o => o.value === prev) ? prev : "Kasamade Market";
-    }
-
-    function addComment(e) {
-      e.preventDefault();
-      const author = document.getElementById("commentAuthor").value.trim();
-      const target = document.getElementById("commentTarget").value;
-      const text = document.getElementById("commentText").value.trim();
-      if (!author || !text) return;
-
-      const comments = readJSON(STORAGE.comments, []);
-      comments.unshift({
-        id: Date.now(),
-        author,
-        target,
-        text,
-        createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      });
-      writeJSON(STORAGE.comments, comments);
-      document.getElementById("commentText").value = "";
-      renderCommunityFeed();
-      showToast("कॉमेंट पोस्ट झाली!");
-    }
-
-    function renderCommunityFeed() {
-      const comments = readJSON(STORAGE.comments, []);
-      const cBadge = document.getElementById("totalCommentsCount");
-      if (cBadge) cBadge.textContent = comments.length;
-
-      const box = document.getElementById("communityFeedContainer");
-      if (!box) return;
-      if (!comments.length) {
-        box.innerHTML = `<div class="py-4 text-xs text-slate-500">अजून कोणतीही कॉमेंट नाही.</div>`;
-        return;
-      }
-
-      box.innerHTML = comments.slice(0, 12).map(c => `
-        <div class="py-3 flex items-start justify-between gap-3">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-bold text-xs sm:text-sm text-slate-900">${esc(c.author)}</span>
-              <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                💬 ${esc(c.target)}
-              </span>
-              <span class="text-[11px] text-slate-400">${esc(c.createdAt)}</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-700 mt-1">${esc(c.text)}</p>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function openProductModal(productId) {
-      const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS);
-      const p = products.find(item => item.id === productId);
-      if (!p) return;
-
-      const mrp = Math.round(Number(p.price) * 1.18);
-      document.getElementById("modalContent").innerHTML = `
-        <div class="text-center text-6xl py-4 bg-slate-50 rounded-2xl border border-slate-100">${esc(p.icon || "🛒")}</div>
-        <div class="flex items-center justify-between gap-2 pt-2">
-          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">✓ Assured</span>
-          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-700 text-white">★ ${esc(p.rating || 4.5)}</span>
-        </div>
-        <h3 class="text-xl font-extrabold text-slate-900">${esc(p.name)}</h3>
-        <p class="text-xs text-slate-500">${esc(p.seller)} • ${esc(getCategoryLabel(p.category))}</p>
-        <p class="text-sm text-slate-700">${esc(p.desc || "दर्जेदार व खात्रीशीर वस्तू.")}</p>
-        <div class="flex items-baseline gap-2 pt-1">
-          <span class="text-2xl font-extrabold text-[#b12704]">₹${Number(p.price).toLocaleString("en-IN")}</span>
-          <span class="text-sm line-through text-slate-400">₹${mrp.toLocaleString("en-IN")}</span>
-          <span class="text-xs text-slate-500">/ ${esc(p.unit)}</span>
-        </div>
-        <div class="grid grid-cols-2 gap-3 pt-2">
-          <button type="button" onclick="addToCart(${p.id}, false); closeProductModal();" class="py-2.5 px-4 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] text-slate-950 font-bold text-sm">
-            ${t("addToCart")}
-          </button>
-          <button type="button" onclick="addToCart(${p.id}, true); closeProductModal();" class="py-2.5 px-4 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-extrabold text-sm">
-            ${t("buyNow")}
-          </button>
-        </div>
-      `;
-      document.getElementById("productModal").classList.remove("hidden");
-    }
-
-    function closeProductModal() {
-      document.getElementById("productModal").classList.add("hidden");
-    }
-
-    function addToCart(productId, goCheckout) {
-      const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS);
-      const prod = products.find(p => p.id === productId);
-      if (!prod) return;
-
-      const cart = readJSON(STORAGE.cart, []);
-      const existing = cart.find(item => item.id === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          id: prod.id,
-          name: prod.name,
-          price: Number(prod.price),
-          unit: prod.unit,
-          icon: prod.icon || "🛒",
-          qty: 1
-        });
-      }
-      writeJSON(STORAGE.cart, cart);
-      updateCartBadge();
-      showToast(`${prod.name} - ${t("addToCart")}`);
-      if (goCheckout) {
-        switchTab("cart");
-      }
-    }
-
-    function updateCartBadge() {
-      const cart = readJSON(STORAGE.cart, []);
-      const totalQty = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
-      document.getElementById("cartBadgeCount").textContent = totalQty;
-    }
-
-    function changeCartQty(productId, delta) {
-      let cart = readJSON(STORAGE.cart, []);
-      cart = cart
-        .map(item => item.id === productId ? { ...item, qty: Number(item.qty) + delta } : item)
-        .filter(item => item.qty > 0);
-      writeJSON(STORAGE.cart, cart);
-      updateCartBadge();
-      renderCart();
-    }
-
-    function renderCart() {
-      const cart = readJSON(STORAGE.cart, []);
-      const prof = readJSON(STORAGE.profile, DEFAULT_PROFILE);
-      const container = document.getElementById("cartItemsContainer");
-
-      if (!document.getElementById("chkName").value && prof.name) {
-        document.getElementById("chkName").value = prof.name;
-      }
-      if (!document.getElementById("chkPhone").value && prof.phone) {
-        document.getElementById("chkPhone").value = prof.phone;
-      }
-      if (!document.getElementById("chkAddress").value && prof.address) {
-        document.getElementById("chkAddress").value = prof.address;
-      }
-
-      if (!cart.length) {
-        container.innerHTML = `<div class="py-8 text-center text-slate-500 text-sm">तुमची कार्ट रिकामी आहे. स्टोअरमधून वस्तू जोडा.</div>`;
-        document.getElementById("cartSubtotal").textContent = "₹0";
-        document.getElementById("cartGrandTotal").textContent = "₹0";
-        document.getElementById("placeOrderBtn").disabled = true;
-        document.getElementById("placeOrderBtn").classList.add("opacity-50", "cursor-not-allowed");
-        return;
-      }
-
-      document.getElementById("placeOrderBtn").disabled = false;
-      document.getElementById("placeOrderBtn").classList.remove("opacity-50", "cursor-not-allowed");
-
-      container.innerHTML = cart.map(item => `
-        <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="text-3xl bg-slate-100 rounded-xl p-2">${esc(item.icon || "🛒")}</div>
-            <div>
-              <div class="font-bold text-sm text-slate-900">${esc(item.name)}</div>
-              <div class="text-xs text-slate-500">₹${Number(item.price).toLocaleString("en-IN")} / ${esc(item.unit)}</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="changeCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold text-sm">-</button>
-            <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
-            <button type="button" onclick="changeCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold text-sm">+</button>
-            <span class="ml-2 font-extrabold text-sm text-slate-900">₹${(Number(item.price) * Number(item.qty)).toLocaleString("en-IN")}</span>
-          </div>
-        </div>
-      `).join("");
-
-      const subtotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
-      document.getElementById("cartSubtotal").textContent = "₹" + subtotal.toLocaleString("en-IN");
-      document.getElementById("cartGrandTotal").textContent = "₹" + subtotal.toLocaleString("en-IN");
-    }
-
-    function placeOrder(e) {
-      e.preventDefault();
-      const cart = readJSON(STORAGE.cart, []);
-      if (!cart.length) return;
-
-      const name = document.getElementById("chkName").value.trim();
-      const phone = document.getElementById("chkPhone").value.trim();
-      const address = document.getElementById("chkAddress").value.trim();
-      const payMode = document.getElementById("chkPayMode").value;
-
-      const total = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
-      const commRate = Number(localStorage.getItem(STORAGE.commission) || "5");
-      const commissionAmt = Math.round((total * commRate) / 100);
-
-      const newOrder = {
-        id: "KM" + Date.now().toString().slice(-6),
-        customer: name,
-        phone,
-        address,
-        payMode,
-        items: cart,
-        total,
-        commissionRate: commRate,
-        commissionAmt,
-        status: "Placed",
-        createdAt: new Date().toLocaleString()
-      };
-
-      const orders = readJSON(STORAGE.orders, []);
-      orders.unshift(newOrder);
-      writeJSON(STORAGE.orders, orders);
-      writeJSON(STORAGE.cart, []);
-      updateCartBadge();
-      renderCart();
-      showToast(`ऑर्डर #${newOrder.id} नोंदवली गेली!`);
-      switchTab("orders");
-    }
-
-    function renderOrders() {
-      const orders = readJSON(STORAGE.orders, []);
-      const container = document.getElementById("ordersListContainer");
-      document.getElementById("ordersCountBadge").textContent = `${orders.length} Orders`;
-
-      if (!orders.length) {
-        container.innerHTML = `<div class="py-8 text-center text-slate-500 text-sm">अजून कोणतीही ऑर्डर नोंदवलेली नाही.</div>`;
-        return;
-      }
-
-      container.innerHTML = orders.map(o => `
-        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="font-extrabold text-sm text-slate-900">#${esc(o.id)}</span>
-              <span class="text-xs text-slate-500 ml-2">${esc(o.createdAt)}</span>
-            </div>
-            <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900">${esc(o.status || "Placed")}</span>
-          </div>
-          <div class="text-xs text-slate-700">
-            <strong>${esc(o.customer)}</strong> (${esc(o.phone)}) • ${esc(o.address)} • <span class="font-semibold">${esc(o.payMode || "COD")}</span>
-          </div>
-          <div class="text-xs text-slate-600">
-            ${o.items.map(i => `${esc(i.name)} × ${i.qty}`).join(", ")}
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 text-sm">
-            <span class="text-xs text-slate-500">कमिशन (${esc(o.commissionRate)}%): ₹${Number(o.commissionAmt || 0).toLocaleString("en-IN")}</span>
-            <span class="font-extrabold text-[#b12704]">₹${Number(o.total).toLocaleString("en-IN")}</span>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function renderProfileAndKyc() {
-      const prof = readJSON(STORAGE.profile, DEFAULT_PROFILE);
-      const kyc = readJSON(STORAGE.kyc, DEFAULT_KYC);
-
-      document.getElementById("profRole").value = prof.role || "customer";
-      document.getElementById("profName").value = prof.name || "";
-      document.getElementById("profPhone").value = prof.phone || "";
-      document.getElementById("profShop").value = prof.shop || "";
-      document.getElementById("profAddress").value = prof.address || "";
-
-      document.getElementById("kycDocType").value = kyc.docType || "Aadhaar";
-      document.getElementById("kycDocNum").value = kyc.docNum || "";
-      document.getElementById("kycBankAcc").value = kyc.bankAcc || "";
-      document.getElementById("kycIfsc").value = kyc.ifsc || "";
-      document.getElementById("kycGst").value = kyc.gst || "";
-
-      const pill = document.getElementById("kycStatusPill");
-      if (kyc.verified) {
-        pill.textContent = "KYC Verified ✓";
-        pill.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800";
-      } else {
-        pill.textContent = "KYC Pending";
-        pill.className = "text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900";
-      }
-    }
-
-    function saveProfile(e) {
-      e.preventDefault();
-      const updated = {
-        role: document.getElementById("profRole").value,
-        name: document.getElementById("profName").value.trim(),
-        phone: document.getElementById("profPhone").value.trim(),
-        shop: document.getElementById("profShop").value.trim(),
-        address: document.getElementById("profAddress").value.trim()
-      };
-      writeJSON(STORAGE.profile, updated);
-      updateRoleBadge();
-      showToast(t("saveProfileBtn"));
-    }
-
-    function submitKyc(e) {
-      e.preventDefault();
-      const kyc = {
-        verified: true,
-        docType: document.getElementById("kycDocType").value,
-        docNum: document.getElementById("kycDocNum").value.trim(),
-        bankAcc: document.getElementById("kycBankAcc").value.trim(),
-        ifsc: document.getElementById("kycIfsc").value.trim().toUpperCase(),
-        gst: document.getElementById("kycGst").value.trim().toUpperCase()
-      };
-      writeJSON(STORAGE.kyc, kyc);
-      renderProfileAndKyc();
-      showToast("KYC Verified ✓");
-    }
-
-    function renderSeller() {
-      const kyc = readJSON(STORAGE.kyc, DEFAULT_KYC);
-      const notice = document.getElementById("sellerKycNotice");
-      if (kyc.verified) {
-        notice.textContent = "KYC Verified ✓";
-        notice.className = "text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800";
-      } else {
-        notice.textContent = "Complete KYC in Profile";
-        notice.className = "text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-900";
-      }
-
-      const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS);
-      const list = document.getElementById("sellerInventoryList");
-      list.innerHTML = products.map(p => `
-        <div class="py-3 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-3">
-            <span class="text-2xl">${esc(p.icon || "🛒")}</span>
-            <div>
-              <div class="font-bold text-sm text-slate-900">${esc(p.name)} — <span class="text-[#b12704]">₹${Number(p.price).toLocaleString("en-IN")}</span> <span class="text-xs text-slate-500">/ ${esc(p.unit)}</span></div>
-              <div class="text-xs text-slate-500">${esc(getCategoryLabel(p.category))} • ${t("stockText")}: ${esc(p.stock)} • ${esc(p.seller)}</div>
-            </div>
-          </div>
-          <button type="button" onclick="deleteProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200">
-            हटवा
-          </button>
-        </div>
-      `).join("");
-    }
-
-    function addProduct(e) {
-      e.preventDefault();
-      const prof = readJSON(STORAGE.profile, DEFAULT_PROFILE);
-      const name = document.getElementById("prodName").value.trim();
-      const price = Number(document.getElementById("prodPrice").value);
-      const unit = document.getElementById("prodUnit").value.trim() || "प्रति नग";
-      const category = document.getElementById("prodCat").value;
-      const stock = Number(document.getElementById("prodStock").value) || 1;
-      const icon = document.getElementById("prodIcon").value.trim() || "🛒";
-      const desc = document.getElementById("prodDesc").value.trim();
-
-      if (!name || price <= 0) return;
-
-      const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS);
-      products.unshift({
-        id: Date.now(),
-        name,
-        price,
-        unit,
-        category,
-        stock,
-        icon,
-        desc,
-        rating: 4.5,
-        seller: prof.shop || prof.name || "स्थानिक दुकानदार"
-      });
-      writeJSON(STORAGE.products, products);
-      e.target.reset();
-      document.getElementById("prodUnit").value = "प्रति क्विंटल";
-      document.getElementById("prodStock").value = "25";
-      document.getElementById("prodIcon").value = "🌾";
-      renderSeller();
-      renderStore();
-      showToast("नवीन वस्तू स्टोअरमध्ये जोडली!");
-    }
-
-    function deleteProduct(productId) {
-      const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS).filter(p => p.id !== productId);
-      writeJSON(STORAGE.products, products);
-      renderSeller();
-      renderStore();
-      showToast("वस्तू काढून टाकली.");
-    }
-
-    function unlockOwnerPanel(e) {
-      e.preventDefault();
-      const entered = document.getElementById("ownerPinInput").value.trim();
-      const savedPin = localStorage.getItem(STORAGE.ownerPin) || "7560";
-      if (entered === savedPin) {
-        isOwnerUnlocked = true;
-        document.getElementById("ownerPinInput").value = "";
-        renderOwner();
-        showToast("ओनर डॅशबोर्ड अनलॉक झाला.");
-      } else {
-        showToast("चुकीचा ओनर PIN!");
-      }
-    }
-
-    function lockOwnerPanel() {
-      isOwnerUnlocked = false;
-      renderOwner();
-      showToast("ओनर पॅनेल लॉक केले आहे.");
-    }
-
-    function updateOwnerPin() {
-      const nextPin = (document.getElementById("newOwnerPinInput").value || "").trim();
-      if (nextPin.length < 4) {
-        showToast("किमान ४ अंकी पिन टाका.");
-        return;
-      }
-      localStorage.setItem(STORAGE.ownerPin, nextPin);
-      document.getElementById("newOwnerPinInput").value = "";
-      showToast("नवीन ओनर PIN सेव्ह केला आहे.");
-    }
-
-    function renderOwner() {
-      const lockBox = document.getElementById("ownerLockBox");
-      const dashBox = document.getElementById("ownerDashboardBox");
-      if (!isOwnerUnlocked) {
-        if (lockBox) lockBox.classList.remove("hidden");
-        if (dashBox) dashBox.classList.add("hidden");
-        return;
-      }
-      if (lockBox) lockBox.classList.add("hidden");
-      if (dashBox) dashBox.classList.remove("hidden");
-
-      const orders = readJSON(STORAGE.orders, []);
-      const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS);
-      const totalSales = orders.reduce((s, o) => s + Number(o.total || 0), 0);
-      const totalComm = orders.reduce((s, o) => s + Number(o.commissionAmt || 0), 0);
-
-      document.getElementById("kpiOrders").textContent = orders.length;
-      document.getElementById("kpiSales").textContent = "₹" + totalSales.toLocaleString("en-IN");
-      document.getElementById("kpiCommission").textContent = "₹" + totalComm.toLocaleString("en-IN");
-      document.getElementById("kpiProducts").textContent = products.length;
-      document.getElementById("ownerCommInput").value = localStorage.getItem(STORAGE.commission) || "5";
-
-      const box = document.getElementById("ownerOrdersContainer");
-      if (!orders.length) {
-        box.innerHTML = `<div class="text-sm text-slate-500 py-4">ऑर्डर्स उपलब्ध नाहीत.</div>`;
-        return;
-      }
-
-      box.innerHTML = orders.map(o => `
-        <div class="rounded-xl border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-2 bg-white">
-          <div>
-            <span class="font-bold text-sm">#${esc(o.id)}</span> • <span class="text-xs text-slate-600">${esc(o.customer)} (₹${Number(o.total).toLocaleString("en-IN")})</span>
-          </div>
-          <select onchange="updateOrderStatus('${esc(o.id)}', this.value)" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold bg-slate-50">
-            <option value="Placed" ${o.status === "Placed" ? "selected" : ""}>Placed</option>
-            <option value="Packed" ${o.status === "Packed" ? "selected" : ""}>Packed</option>
-            <option value="Out for Delivery" ${o.status === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option>
-            <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
-          </select>
-        </div>
-      `).join("");
-    }
-
-    function saveCommissionRate() {
-      const val = Number(document.getElementById("ownerCommInput").value);
-      if (isNaN(val) || val < 0 || val > 50) {
-        showToast("० ते ५०% दरम्यान वैध कमिशन टाका.");
-        return;
-      }
-      localStorage.setItem(STORAGE.commission, String(val));
-      renderOwner();
-      renderCart();
-      showToast(`कमिशन दर ${val}% सेट केला.`);
-    }
-
-    function updateOrderStatus(orderId, status) {
-      const orders = readJSON(STORAGE.orders, []);
-      const updated = orders.map(o => o.id === orderId ? { ...o, status } : o);
-      writeJSON(STORAGE.orders, updated);
-      renderOrders();
-      showToast(`ऑर्डर #${orderId} → ${status}`);
-    }
-
-    function renderSettings() {
-      document.getElementById("settingsLangSelect").value = getLang();
-      const prefs = readJSON(STORAGE.prefs, DEFAULT_PREFS);
-      document.getElementById("prefNotify").checked = prefs.notify !== false;
-      document.getElementById("prefKycStrict").checked = Boolean(prefs.kycStrict);
-    }
-
-    function savePreferences() {
-      const prefs = {
-        notify: document.getElementById("prefNotify").checked,
-        kycStrict: document.getElementById("prefKycStrict").checked
-      };
-      writeJSON(STORAGE.prefs, prefs);
-      renderStore();
-      showToast(t("setPrefTitle"));
-    }
-
-    function restoreDefaultCatalog() {
-      writeJSON(STORAGE.products, DEFAULT_PRODUCTS);
-      renderStore();
-      renderSeller();
-      renderOwner();
-      showToast(t("restoreCatalogBtn"));
-    }
-
-    function resetAllData() {
-      Object.values(STORAGE).forEach(k => localStorage.removeItem(k));
-      ensureInitialData();
-      updateCartBadge();
-      updateWishlistBadge();
-      applyTranslations();
-      renderCategories();
-      renderStore();
-      renderCart();
-      renderOrders();
-      renderProfileAndKyc();
-      renderSeller();
-      renderOwner();
-      renderSettings();
-      showToast(t("clearAllDataBtn"));
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      ensureInitialData();
-      const savedLang = getLang();
-      document.documentElement.lang = savedLang;
-      document.getElementById("langSelect").value = savedLang;
-      document.getElementById("settingsLangSelect").value = savedLang;
-      applyTranslations();
-      renderCategories();
-      updateRoleBadge();
-      updateCartBadge();
-      updateWishlistBadge();
-      renderStore();
-      renderCommunityFeed();
-    });
-  </script>
+​<!-- Toast / Status Message Box -->
+<div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 shadow-2xl border border-amber-400/50 transition-all duration-300">
+<div class="flex items-center justify-between gap-3">
+<span id="toastText" class="text-sm font-medium"></span>
+<button type="button" onclick="hideToast()" class="text-amber-400 hover:text-amber-300 font-bold text-xs px-2 py-1 rounded-md bg-white/10">✕</button>
+</div>
+</div>
+​<!-- Top Amazon-style Navigation Header -->
+<header class="bg-[#131921] text-white sticky top-0 z-40 shadow-md">
+<div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+<!-- Brand + Active Role Badge -->
+<div class="flex items-center gap-2.5">
+<button type="button" onclick="switchTab('store')" class="flex items-center gap-2.5 text-left focus:outline-none group">
+<svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 rounded-xl shadow-md ring-1 ring-amber-400/50 bg-[#1e293b] p-1">
+<defs>
+<linearGradient id="kmGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ffb703" />
+<stop offset="55%" stop-color="#ff9900" />
+<stop offset="100%" stop-color="#2e7d32" />
+</linearGradient>
+</defs>
+<rect x="4" y="4" width="56" height="56" rx="14" stroke="url(#kmGrad)" stroke-width="3" fill="#0f172a" />
+<path d="M18 22H46L42 40H22L18 22Z" stroke="#ff9900" stroke-width="2.8" stroke-linejoin="round" fill="#1e293b" />
+<path d="M25 22C25 16.5 39 16.5 39 22" stroke="#4ade80" stroke-width="2.8" stroke-linecap="round" />
+<path d="M32 25C28.5 29 28.5 34 32 37C35.5 34 35.5 29 32 25Z" fill="#4ade80" />
+<circle cx="25" cy="46" r="3" fill="#ff9900" />
+<circle cx="39" cy="46" r="3" fill="#ff9900" />
+</svg>
+<div>
+<div class="text-lg sm:text-xl font-extrabold tracking-tight text-[#ff9900] group-hover:text-amber-300 transition">Kasamade Market</div>
+<div id="subBrandText" class="text-[11px] text-slate-300 -mt-0.5">कसमाडे सुपर स्टोअर</div>
+</div>
+</button>
+<span id="roleBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40"></span>
+</div>
+​<!-- Language Selector + Primary Navigation -->
+<div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+<select id="langSelect" onchange="changeLanguage(this.value)" aria-label="Language" class="bg-[#232f3e] text-white text-xs sm:text-sm font-semibold px-2.5 py-2 rounded-lg border border-slate-600 focus:outline-none focus:border-amber-400">
+<option value="mr">मराठी</option>
+<option value="hi">हिन्दी</option>
+<option value="en">English</option>
+</select>
+​<button type="button" id="nav-store" onclick="switchTab('store')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#ff9900] text-slate-950 transition">
+<span data-i18n="navStore">स्टोअर</span>
+</button>
+​<button type="button" id="nav-cart" onclick="switchTab('cart')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition">
+<span data-i18n="navCart">कार्ट</span> (<span id="cartBadgeCount">0</span>)
+</button>
+​<button type="button" id="nav-orders" onclick="switchTab('orders')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition">
+<span data-i18n="navOrders">ऑर्डर्स</span>
+</button>
+​<button type="button" id="nav-profile" onclick="switchTab('profile')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition">
+<span data-i18n="navProfile">प्रोफाइल व KYC</span>
+</button>
+​<button type="button" id="nav-seller" onclick="switchTab('seller')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition">
+<span data-i18n="navSeller">दुकानदार</span>
+</button>
+​<button type="button" id="nav-owner" onclick="switchTab('owner')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition">
+<span data-i18n="navOwner">ओनर</span>
+</button>
+​<button type="button" id="nav-settings" onclick="switchTab('settings')" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition">
+<span data-i18n="navSettings">सेटिंग्स</span>
+</button>
+</div>
+</div>
+​<!-- Search & Sort Bar (Visible in Store) -->
+<div id="searchContainer" class="bg-[#131921] px-3 sm:px-5 pb-3">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row gap-2">
+<input id="searchInput" type="text" oninput="renderStore()" class="w-full rounded-xl bg-white text-slate-900 px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="वस्तू, शेतमाल किंवा दुकान शोधा..." />
+<div class="flex gap-2 shrink-0">
+<select id="sortSelect" onchange="renderStore()" aria-label="Sort products" class="rounded-xl bg-white text-slate-900 px-3 py-2.5 text-xs sm:text-sm font-semibold border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400">
+<option value="popular">लोकप्रियता / Featured</option>
+<option value="priceLow">किंमत: कमी ते जास्त</option>
+<option value="priceHigh">किंमत: जास्त ते कमी</option>
+<option value="ratingHigh">रेटिंग: सर्वोत्तम ★</option>
+</select>
+<button type="button" onclick="clearSearch()" class="px-4 py-2.5 rounded-xl bg-[#febd69] hover:bg-[#f3a847] text-slate-950 font-bold text-sm shrink-0">
+<span data-i18n="clearBtn">साफ करा</span>
+</button>
+</div>
+</div>
+</div>
+​<!-- Category Bar (Visible in Store) -->
+<div id="categoryBar" class="bg-[#232f3e] px-3 sm:px-5 py-2 border-t border-slate-700/70">
+<div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryChips"></div>
+</div>
+</header>
+​<!-- Main Content Area -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6">
+​<!-- 1. STORE VIEW -->
+<section id="view-store" class="space-y-5">
+<div class="rounded-2xl bg-gradient-to-r from-[#131921] via-[#1f3b2c] to-[#2e7d32] text-white p-5 sm:p-7 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-block text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-3 py-1 rounded-full" data-i18n="heroBadge">कसमाडे मेगा मार्केट</span>
+<span class="inline-block text-xs font-bold bg-blue-500/25 text-blue-200 border border-blue-300/40 px-3 py-1 rounded-full">✓ Assured डील्स व जलद डिलिव्हरी</span>
+</div>
+<h1 class="text-xl sm:text-3xl font-extrabold" data-i18n="heroTitle">स्थानिक बाजार, शेतमाल आणि रोजच्या गरजेच्या वस्तू एकाच ठिकाणी</h1>
+<p class="text-xs sm:text-sm text-slate-200 max-w-2xl" data-i18n="heroSub">व्हेरिफाइड दुकानदार, थेट शेतमाल भाव, त्वरित कार्ट आणि सुरक्षित ऑर्डर व्यवस्था.</p>
+</div>
+<div class="flex flex-wrap gap-2 shrink-0">
+<button type="button" onclick="toggleWishlistFilter()" id="wishlistFilterBtn" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/25">
+♥ विशलिस्ट (<span id="wishlistCountBadge">0</span>)
+</button>
+<button type="button" onclick="switchTab('profile')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/25">
+<span data-i18n="kycQuickBtn">KYC तपासा</span>
+</button>
+<button type="button" onclick="switchTab('cart')" class="px-4 py-2.5 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 text-xs sm:text-sm font-bold shadow">
+<span data-i18n="goCartBtn">कार्ट पहा</span>
+</button>
+</div>
+</div>
+​<!-- Product Grid -->
+<div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+​<!-- Community Comments Wall -->
+<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div>
+<h2 class="text-lg sm:text-xl font-bold text-slate-900" data-i18n="commWallTitle">कॉमेंट्स व अभिप्राय</h2>
+<p class="text-xs text-slate-600" data-i18n="commWallSub">ग्राहक व दुकानदारांच्या कॉमेंट्स व प्रतिक्रिया पहा.</p>
+</div>
+<div class="flex items-center gap-2 text-xs font-bold">
+<span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800">💬 <span id="totalCommentsCount">0</span></span>
+</div>
+</div>
+​<form id="commentForm" onsubmit="addComment(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+<input id="commentAuthor" type="text" required placeholder="तुमचे नाव..." class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+<select id="commentTarget" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+<option value="Kasamade Market">Kasamade Market</option>
+</select>
+<input id="commentText" type="text" required placeholder="तुमची कॉमेंट किंवा प्रतिक्रिया लिहा..." class="sm:col-span-2 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+<div class="sm:col-span-4 flex justify-end">
+<button type="submit" class="px-5 py-2 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-bold text-xs sm:text-sm shadow">
+💬 कॉमेंट पोस्ट करा
+</button>
+</div>
+</form>
+​<div id="communityFeedContainer" class="divide-y divide-slate-200"></div>
+</div>
+</section>
+​<!-- 2. CART & CHECKOUT VIEW -->
+<section id="view-cart" class="hidden space-y-5">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+<div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+<h2 class="text-xl font-bold mb-4" data-i18n="cartTitle">शॉपिंग कार्ट</h2>
+<div id="cartItemsContainer" class="divide-y divide-slate-200"></div>
+</div>
+​<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 h-fit space-y-4">
+<h3 class="text-lg font-bold" data-i18n="checkoutTitle">ऑर्डर चेकआउट</h3>
+<div class="space-y-2 text-sm border-b border-slate-200 pb-3">
+<div class="flex justify-between">
+<span class="text-slate-600" data-i18n="subtotalLabel">एकूण वस्तू रक्कम</span>
+<span id="cartSubtotal" class="font-bold">₹0</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-600" data-i18n="deliveryLabel">डिलिव्हरी शुल्क</span>
+<span class="font-semibold text-emerald-700" data-i18n="freeLabel">मोफत</span>
+</div>
+<div class="flex justify-between text-base font-extrabold pt-2 border-t border-slate-100">
+<span data-i18n="totalPayableLabel">देय एकूण रक्कम</span>
+<span id="cartGrandTotal" class="text-[#b12704]">₹0</span>
+</div>
+</div>
+​<form id="checkoutForm" onsubmit="placeOrder(event)" class="space-y-3">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblCustName">ग्राहकाचे नाव</label>
+<input id="chkName" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblCustPhone">मोबाईल नंबर</label>
+<input id="chkPhone" type="tel" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblCustAddress">डिलिव्हरी पत्ता</label>
+<textarea id="chkAddress" rows="2" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblPayMode">पेमेंट पद्धत</label>
+<select id="chkPayMode" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white">
+<option value="COD">कॅश ऑन डिलिव्हरी (COD)</option>
+<option value="UPI">UPI / QR पेमेंट</option>
+<option value="Bank Transfer">बँक ट्रान्सफर</option>
+</select>
+</div>
+<button type="submit" id="placeOrderBtn" class="w-full py-3 px-4 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-extrabold text-sm shadow">
+<span data-i18n="placeOrderBtn">ऑर्डर निश्चित करा</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+​<!-- 3. ORDERS VIEW -->
+<section id="view-orders" class="hidden space-y-4">
+<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+<h2 class="text-xl font-bold" data-i18n="ordersTitle">ऑर्डर हिस्ट्री व स्थिती</h2>
+<span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800" id="ordersCountBadge">0 Orders</span>
+</div>
+<div id="ordersListContainer" class="space-y-3"></div>
+</div>
+</section>
+​<!-- 4. PROFILE & KYC VIEW -->
+<section id="view-profile" class="hidden space-y-5">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+<div class="flex items-center justify-between gap-2">
+<h2 class="text-xl font-bold" data-i18n="profileTitle">प्रोफाइल व भूमिका (गिराईक / दुकानदार / ओनर)</h2>
+<span id="kycStatusPill" class="text-xs font-bold px-3 py-1 rounded-full"></span>
+</div>
+​<form id="profileForm" onsubmit="saveProfile(event)" class="space-y-3.5">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblRole">वापरकर्ता भूमिका</label>
+<select id="profRole" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+<option value="customer" data-i18n="roleCustomer">गिराईक (ग्राहक)</option>
+<option value="seller" data-i18n="roleSeller">दुकानदार (विक्रेता)</option>
+<option value="owner" data-i18n="roleOwner">ओनर (प्लॅटफॉर्म मालक)</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblName">पूर्ण नाव</label>
+<input id="profName" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblPhone">मोबाईल नंबर</label>
+<input id="profPhone" type="tel" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblShopName">दुकान / संस्थेचे नाव</label>
+<input id="profShop" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblAddress">पत्ता</label>
+<input id="profAddress" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+</div>
+<button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-bold text-sm shadow">
+<span data-i18n="saveProfileBtn">प्रोफाइल सेव्ह करा</span>
+</button>
+</form>
+</div>
+​<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+<h2 class="text-xl font-bold" data-i18n="kycTitle">KYC पडताळणी (ओळख व बँक/दुकान तपशील)</h2>
+<p class="text-xs text-slate-600" data-i18n="kycDesc">दुकानदार किंवा गिराईक खाते सुरक्षित व पूर्णपणे सक्रिय ठेवण्यासाठी KYC तपशील भरा.</p>
+​<form id="kycForm" onsubmit="submitKyc(event)" class="space-y-3.5">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblDocType">दस्तऐवज प्रकार</label>
+<select id="kycDocType" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+<option value="Aadhaar">आधार कार्ड (Aadhaar)</option>
+<option value="PAN">पॅन कार्ड (PAN)</option>
+<option value="Udyam">उद्यम / शॉप लायसन्स</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblDocNum">दस्तऐवज क्रमांक</label>
+<input id="kycDocNum" type="text" required placeholder="XXXX-XXXX-1234" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblBankAcc">बँक खाते क्रमांक</label>
+<input id="kycBankAcc" type="text" required placeholder="00001234567890" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblIfsc">IFSC कोड</label>
+<input id="kycIfsc" type="text" required placeholder="SBIN0001234" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase" />
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblGst">GST / व्यवसाय नोंदणी (ऐच्छिक)</label>
+<input id="kycGst" type="text" placeholder="27ABCDE1234F1Z5" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase" />
+</div>
+<button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow">
+<span data-i18n="submitKycBtn">KYC सबमिट व व्हेरिफाय करा</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+​<!-- 5. SELLER / DUKANDAR PANEL -->
+<section id="view-seller" class="hidden space-y-5">
+<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+<div>
+<h2 class="text-xl font-bold" data-i18n="sellerTitle">दुकानदार / विक्रेता पॅनेल</h2>
+<p class="text-xs text-slate-600" data-i18n="sellerSub">नवीन वस्तू / शेतमाल जोडा, स्टॉक व किंमत व्यवस्थापित करा.</p>
+</div>
+<span id="sellerKycNotice" class="text-xs font-bold px-3 py-1.5 rounded-full"></span>
+</div>
+​<form id="addProductForm" onsubmit="addProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdName">वस्तू / शेतमालाचे नाव</label>
+<input id="prodName" type="text" required placeholder="उदा. सोयाबीन / देशी तूप" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdPrice">किंमत (₹)</label>
+<input id="prodPrice" type="number" min="1" required placeholder="4500" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdUnit">एकक</label>
+<input id="prodUnit" type="text" required value="प्रति क्विंटल" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdCat">कॅटेगरी</label>
+<select id="prodCat" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+<option value="agriculture">शेतीमाल</option>
+<option value="grocery">किराणा</option>
+<option value="household">घरगुती</option>
+<option value="electronics">इलेक्ट्रॉनिक्स व साधन</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdStock">स्टॉक संख्या</label>
+<input id="prodStock" type="number" min="1" required value="25" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdIcon">इमोजी / चिन्ह</label>
+<input id="prodIcon" type="text" maxlength="4" value="🌾" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+</div>
+<div class="sm:col-span-2 lg:col-span-3">
+<label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblProdDesc">सविस्तर वर्णन</label>
+<input id="prodDesc" type="text" placeholder="गुणवत्ता, प्रत, पॅकिंग किंवा डिलिव्हरी माहिती..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+</div>
+<div class="sm:col-span-2 lg:col-span-3 flex justify-end">
+<button type="submit" class="px-6 py-2.5 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-bold text-sm shadow">
+<span data-i18n="addProdBtn">स्टोअरमध्ये वस्तू जोडा</span>
+</button>
+</div>
+</form>
+</div>
+​<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+<h3 class="text-lg font-bold mb-3" data-i18n="inventoryTitle">तुमच्या वस्तूंची यादी</h3>
+<div id="sellerInventoryList" class="divide-y divide-slate-200"></div>
+</div>
+</section>
+​<!-- 6. OWNER / ADMIN PANEL -->
+<section id="view-owner" class="hidden space-y-5">
+<div id="ownerLockBox" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-300 max-w-md mx-auto space-y-4">
+<div class="text-center space-y-1">
+<div class="text-3xl">🔐</div>
+<h2 class="text-xl font-extrabold text-slate-900">ओनर कंट्रोल लॉक</h2>
+<p class="text-xs text-slate-600">ओनर पॅनेल उघडण्यासाठी PIN टाका.</p>
+</div>
+<form onsubmit="unlockOwnerPanel(event)" class="space-y-3">
+<input id="ownerPinInput" type="password" required placeholder="ओनर PIN टाका" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-center font-bold tracking-widest" />
+<button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-extrabold text-sm shadow">
+ओनर पॅनेल अनलॉक करा
+</button>
+</form>
+</div>
+​<div id="ownerDashboardBox" class="hidden bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div>
+<h2 class="text-xl font-bold" data-i18n="ownerTitle">ओनर डॅशबोर्ड (महसूल, कमिशन व ऑर्डर नियंत्रण)</h2>
+<p class="text-xs text-slate-600" data-i18n="ownerSub">पूर्ण प्लॅटफॉर्मची विक्री, कमिशन दर आणि ऑर्डर स्थिती नियंत्रित करा.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">✓ Owner Access</span>
+<button type="button" onclick="lockOwnerPanel()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-bold">लॉक करा</button>
+</div>
+</div>
+​<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+<div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+<div class="text-xs font-semibold text-slate-500" data-i18n="kpiOrders">एकूण ऑर्डर्स</div>
+<div id="kpiOrders" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+</div>
+<div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+<div class="text-xs font-semibold text-slate-500" data-i18n="kpiSales">एकूण विक्री</div>
+<div id="kpiSales" class="text-2xl font-extrabold text-emerald-700 mt-1">₹0</div>
+</div>
+<div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+<div class="text-xs font-semibold text-slate-500" data-i18n="kpiCommission">ओनर कमिशन</div>
+<div id="kpiCommission" class="text-2xl font-extrabold text-amber-600 mt-1">₹0</div>
+</div>
+</div>
+<span id="kpiProducts" class="hidden">0</span>
+​<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<div class="rounded-xl bg-amber-50 border border-amber-200 p-4 flex flex-wrap items-center justify-between gap-3">
+<div>
+<div class="text-sm font-bold text-slate-900" data-i18n="commRateLabel">प्लॅटफॉर्म कमिशन दर (%)</div>
+<div class="text-xs text-slate-600" data-i18n="commRateDesc">प्रत्येक नवीन ऑर्डरवर लागू होणारे कमिशन टक्केवारीत सेट करा.</div>
+</div>
+<div class="flex items-center gap-2">
+<input id="ownerCommInput" type="number" min="0" max="50" step="0.5" class="w-24 rounded-xl border border-amber-400 bg-white px-3 py-2 text-sm font-bold" />
+<button type="button" onclick="saveCommissionRate()" class="px-4 py-2 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-bold text-sm">
+<span data-i18n="saveBtn">सेव्ह करा</span>
+</button>
+</div>
+</div>
+​<div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+<div>
+<div class="text-sm font-bold text-slate-900">ओनर PIN बदला</div>
+<div class="text-xs text-slate-600">नवीन ४-अंकी किंवा अधिक अंकी पिन सेट करा.</div>
+</div>
+<div class="flex items-center gap-2">
+<input id="newOwnerPinInput" type="password" placeholder="नवीन PIN" class="w-28 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold" />
+<button type="button" onclick="updateOwnerPin()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
+अपडेट
+</button>
+</div>
+</div>
+</div>
+​<div>
+<h3 class="text-lg font-bold mb-3" data-i18n="manageOrdersTitle">ऑर्डर स्थिती बदला</h3>
+<div id="ownerOrdersContainer" class="space-y-2.5"></div>
+</div>
+</div>
+</section>
+​<!-- 7. ALL SETTINGS VIEW -->
+<section id="view-settings" class="hidden space-y-5">
+<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+<h2 class="text-xl font-bold" data-i18n="allSettingsTitle">ऑल सेटिंग्स (भाषा, सूचना, डेमो डेटा व रीसेट)</h2>
+​<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="rounded-xl border border-slate-200 p-4 space-y-2">
+<div class="text-sm font-bold" data-i18n="setLangTitle">ॲपची भाषा निवडा</div>
+<p class="text-xs text-slate-600" data-i18n="setLangDesc">मराठी, हिन्दी किंवा English मध्ये संपूर्ण इंटरफेस बदला.</p>
+<select id="settingsLangSelect" onchange="changeLanguage(this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+<option value="mr">मराठी</option>
+<option value="hi">हिन्दी</option>
+<option value="en">English</option>
+</select>
+</div>
+​<div class="rounded-xl border border-slate-200 p-4 space-y-3">
+<div class="text-sm font-bold" data-i18n="setPrefTitle">सूचना व स्टोअर प्राधान्ये</div>
+<label class="flex items-center justify-between gap-2 text-xs sm:text-sm cursor-pointer">
+<span data-i18n="setNotifyLabel">ऑर्डर व KYC सूचना दाखवा</span>
+<input id="prefNotify" type="checkbox" onchange="savePreferences()" class="w-4 h-4 accent-amber-500" />
+</label>
+<label class="flex items-center justify-between gap-2 text-xs sm:text-sm cursor-pointer">
+<span data-i18n="setKycStrictLabel">केवळ KYC पूर्ण असलेल्या विक्रेत्यांना प्राधान्य</span>
+<input id="prefKycStrict" type="checkbox" onchange="savePreferences()" class="w-4 h-4 accent-amber-500" />
+</label>
+</div>
+</div>
+​<div class="rounded-xl bg-rose-50 border border-rose-200 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<div class="text-sm font-bold text-rose-900" data-i18n="resetTitle">स्टोअर डेटा रीसेट करा</div>
+<div class="text-xs text-rose-700" data-i18n="resetDesc">मूळ डेमो वस्तू पुन्हा लोड करा किंवा सर्व स्थानिक डेटा स्वच्छ करा.</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<button type="button" onclick="restoreDefaultCatalog()" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-100 text-rose-900 border border-rose-300 text-xs sm:text-sm font-bold">
+<span data-i18n="restoreCatalogBtn">डेमो वस्तू रिस्टोर करा</span>
+</button>
+<button type="button" onclick="resetAllData()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold">
+<span data-i18n="clearAllDataBtn">सर्व डेटा रीसेट</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+​</main>
+​<!-- Product Detail Modal -->
+<div id="productModal" class="fixed inset-0 z-50 hidden bg-black/65 flex items-center justify-center p-4">
+<div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 relative">
+<button type="button" onclick="closeProductModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
+<div id="modalContent"></div>
+</div>
+</div>
+​<script>
+const STORAGE = {
+lang: "km_v2_lang",
+products: "km_v2_products",
+cart: "km_v2_cart",
+orders: "km_v2_orders",
+profile: "km_v2_profile",
+kyc: "km_v2_kyc",
+commission: "km_v2_commission",
+prefs: "km_v2_prefs",
+comments: "km_v3_comments",
+ownerPin: "km_v3_owner_pin",
+wishlist: "km_v3_wishlist"
+};
+​let isOwnerUnlocked = false;
+let onlyWishlistView = false;
+​const I18N = {
+mr: {
+subBrand: "कसमाडे सुपर स्टोअर",
+navStore: "स्टोअर",
+navCart: "कार्ट",
+navOrders: "ऑर्डर्स",
+navProfile: "प्रोफाइल व KYC",
+navSeller: "दुकानदार",
+navOwner: "ओनर",
+navSettings: "सेटिंग्स",
+searchPlaceholder: "वस्तू, शेतमाल किंवा दुकान शोधा...",
+clearBtn: "साफ करा",
+heroBadge: "कसमाडे मेगा मार्केट",
+heroTitle: "स्थानिक बाजार, शेतमाल आणि रोजच्या गरजेच्या वस्तू एकाच ठिकाणी",
+heroSub: "व्हेरिफाइड दुकानदार, थेट शेतमाल भाव, त्वरित कार्ट आणि सुरक्षित ऑर्डर व्यवस्था.",
+kycQuickBtn: "KYC तपासा",
+goCartBtn: "कार्ट पहा",
+addToCart: "कार्टमध्ये टाका",
+buyNow: "आत्ता खरेदी करा",
+stockText: "उपलब्ध स्टॉक",
+cartTitle: "शॉपिंग कार्ट",
+checkoutTitle: "ऑर्डर चेकआउट",
+subtotalLabel: "एकूण वस्तू रक्कम",
+deliveryLabel: "डिलिव्हरी शुल्क",
+freeLabel: "मोफत",
+totalPayableLabel: "देय एकूण रक्कम",
+lblCustName: "ग्राहकाचे नाव",
+lblCustPhone: "मोबाईल नंबर",
+lblCustAddress: "डिलिव्हरी पत्ता",
+lblPayMode: "पेमेंट पद्धत",
+placeOrderBtn: "ऑर्डर निश्चित करा",
+ordersTitle: "ऑर्डर हिस्ट्री व स्थिती",
+profileTitle: "प्रोफाइल व भूमिका (गिराईक / दुकानदार / ओनर)",
+lblRole: "वापरकर्ता भूमिका",
+roleCustomer: "गिराईक (ग्राहक)",
+roleSeller: "दुकानदार (विक्रेता)",
+roleOwner: "ओनर (प्लॅटफॉर्म मालक)",
+lblName: "पूर्ण नाव",
+lblPhone: "मोबाईल नंबर",
+lblShopName: "दुकान / संस्थेचे नाव",
+lblAddress: "पत्ता",
+saveProfileBtn: "प्रोफाइल सेव्ह करा",
+kycTitle: "KYC पडताळणी (ओळख व बँक/दुकान तपशील)",
+kycDesc: "दुकानदार किंवा गिराईक खाते सुरक्षित व पूर्णपणे सक्रिय ठेवण्यासाठी KYC तपशील भरा.",
+lblDocType: "दस्तऐवज प्रकार",
+lblDocNum: "दस्तऐवज क्रमांक",
+lblBankAcc: "बँक खाते क्रमांक",
+lblIfsc: "IFSC कोड",
+lblGst: "GST / व्यवसाय नोंदणी (ऐच्छिक)",
+submitKycBtn: "KYC सबमिट व व्हेरिफाय करा",
+sellerTitle: "दुकानदार / विक्रेता पॅनेल",
+sellerSub: "नवीन वस्तू / शेतमाल जोडा, स्टॉक व किंमत व्यवस्थापित करा.",
+lblProdName: "वस्तू / शेतमालाचे नाव",
+lblProdPrice: "किंमत (₹)",
+lblProdUnit: "एकक",
+lblProdCat: "कॅटेगरी",
+lblProdStock: "स्टॉक संख्या",
+lblProdIcon: "इमोजी / चिन्ह",
+lblProdDesc: "सविस्तर वर्णन",
+addProdBtn: "स्टोअरमध्ये वस्तू जोडा",
+inventoryTitle: "तुमच्या वस्तूंची यादी",
+ownerTitle: "ओनर डॅशबोर्ड (महसूल, कमिशन व ऑर्डर नियंत्रण)",
+ownerSub: "पूर्ण प्लॅटफॉर्मची विक्री, कमिशन दर आणि ऑर्डर स्थिती नियंत्रित करा.",
+kpiOrders: "एकूण ऑर्डर्स",
+kpiSales: "एकूण विक्री",
+kpiCommission: "ओनर कमिशन",
+commRateLabel: "प्लॅटफॉर्म कमिशन दर (%)",
+commRateDesc: "प्रत्येक नवीन ऑर्डरवर लागू होणारे कमिशन टक्केवारीत सेट करा.",
+saveBtn: "सेव्ह करा",
+manageOrdersTitle: "ऑर्डर स्थिती बदला",
+allSettingsTitle: "ऑल सेटिंग्स (भाषा, सूचना, डेमो डेटा व रीसेट)",
+setLangTitle: "ॲपची भाषा निवडा",
+setLangDesc: "मराठी, हिन्दी किंवा English मध्ये संपूर्ण इंटरफेस बदला.",
+setPrefTitle: "सूचना व स्टोअर प्राधान्ये",
+setNotifyLabel: "ऑर्डर व KYC सूचना दाखवा",
+setKycStrictLabel: "केवळ KYC पूर्ण असलेल्या विक्रेत्यांना प्राधान्य",
+resetTitle: "स्टोअर डेटा रीसेट करा",
+resetDesc: "मूळ डेमो वस्तू पुन्हा लोड करा किंवा सर्व स्थानिक डेटा स्वच्छ करा.",
+restoreCatalogBtn: "डेमो वस्तू रिस्टोर करा",
+clearAllDataBtn: "सर्व डेटा रीसेट",
+commWallTitle: "कॉमेंट्स व अभिप्राय",
+commWallSub: "ग्राहक व दुकानदारांच्या कॉमेंट्स व प्रतिक्रिया पहा."
+},
+hi: {
+subBrand: "कसमाडे सुपर स्टोर",
+navStore: "स्टोर",
+navCart: "कार्ट",
+navOrders: "ऑर्डर्स",
+navProfile: "प्रोफाइल व KYC",
+navSeller: "दुकानदार",
+navOwner: "ओनर",
+navSettings: "सेटिंग्स",
+searchPlaceholder: "सामान, फसल या दुकान खोजें...",
+clearBtn: "साफ़ करें",
+heroBadge: "कसमाडे मेगा मार्केट",
+heroTitle: "स्थानीय बाज़ार, कृषि उपज और दैनिक ज़रूरत का सामान एक ही जगह",
+heroSub: "सत्यापित दुकानदार, सीधे मंडी भाव, तुरंत कार्ट और सुरक्षित ऑर्डर व्यवस्था.",
+kycQuickBtn: "KYC जांचें",
+goCartBtn: "कार्ट देखें",
+addToCart: "कार्ट में डालें",
+buyNow: "अभी खरीदें",
+stockText: "उपलब्ध स्टॉक",
+cartTitle: "शॉपिंग कार्ट",
+checkoutTitle: "ऑर्डर चेकआउट",
+subtotalLabel: "कुल वस्तु राशि",
+deliveryLabel: "डिलीवरी शुल्क",
+freeLabel: "निःशुल्क",
+totalPayableLabel: "कुल देय राशि",
+lblCustName: "ग्राहक का नाम",
+lblCustPhone: "मोबाइल नंबर",
+lblCustAddress: "डिलीवरी पता",
+lblPayMode: "भुगतान माध्यम",
+placeOrderBtn: "ऑर्डर पक्का करें",
+ordersTitle: "ऑर्डर हिस्ट्री व स्थिति",
+profileTitle: "प्रोफाइल व भूमिका (ग्राहक / दुकानदार / ओनर)",
+lblRole: "उपयोगकर्ता भूमिका",
+roleCustomer: "ग्राहक",
+roleSeller: "दुकानदार (विक्रेता)",
+roleOwner: "ओनर (प्लेटफ़ॉर्म मालिक)",
+lblName: "पूरा नाम",
+lblPhone: "मोबाइल नंबर",
+lblShopName: "दुकान / संस्था का नाम",
+lblAddress: "पता",
+saveProfileBtn: "प्रोफाइल सहेजें",
+kycTitle: "KYC सत्यापन (पहचान व बैंक/दुकान विवरण)",
+kycDesc: "दुकानदार या ग्राहक खाता सुरक्षित रखने के लिए KYC विवरण भरें.",
+lblDocType: "दस्तावेज़ प्रकार",
+lblDocNum: "दस्तावेज़ नंबर",
+lblBankAcc: "बैंक खाता नंबर",
+lblIfsc: "IFSC कोड",
+lblGst: "GST / व्यवसाय पंजीकरण (वैकल्पिक)",
+submitKycBtn: "KYC जमा व सत्यापित करें",
+sellerTitle: "दुकानदार / विक्रेता पैनल",
+sellerSub: "नई वस्तु / फसल जोड़ें, स्टॉक व कीमत प्रबंधित करें.",
+lblProdName: "वस्तु / फसल का नाम",
+lblProdPrice: "कीमत (₹)",
+lblProdUnit: "इकाई",
+lblProdCat: "श्रेणी",
+lblProdStock: "स्टॉक मात्रा",
+lblProdIcon: "इमोजी / चिह्न",
+lblProdDesc: "विस्तृत विवरण",
+addProdBtn: "स्टोर में वस्तु जोड़ें",
+inventoryTitle: "आपकी वस्तुओं की सूची",
+ownerTitle: "ओनर डैशबोर्ड (आय, कमीशन व ऑर्डर नियंत्रण)",
+ownerSub: "पूरे प्लेटफ़ॉर्म की बिक्री, कमीशन दर और ऑर्डर स्थिति नियंत्रित करें.",
+kpiOrders: "कुल ऑर्डर्स",
+kpiSales: "कुल बिक्री",
+kpiCommission: "ओनर कमीशन",
+commRateLabel: "प्लेटफ़ॉर्म कमीशन दर (%)",
+commRateDesc: "प्रत्येक नए ऑर्डर पर लागू कमीशन प्रतिशत सेट करें.",
+saveBtn: "सहेजें",
+manageOrdersTitle: "ऑर्डर स्थिति बदलें",
+allSettingsTitle: "ऑल सेटिंग्स (भाषा, सूचना, डेमो डेटा व रीसेट)",
+setLangTitle: "ऐप की भाषा चुनें",
+setLangDesc: "मराठी, हिन्दी या English में पूरा इंटरफ़ेस बदलें.",
+setPrefTitle: "सूचना व स्टोर प्राथमिकताएं",
+setNotifyLabel: "ऑर्डर व KYC सूचना दिखाएं",
+setKycStrictLabel: "केवल KYC पूर्ण विक्रेताओं को प्राथमिकता",
+resetTitle: "स्टोअर डेटा रीसेट करें",
+resetDesc: "मूल डेमो वस्तुएं फिर लोड करें या स्थानीय डेटा साफ़ करें.",
+restoreCatalogBtn: "डेमो वस्तुएं रीस्टोर करें",
+clearAllDataBtn: "सारा डेटा रीसेट",
+commWallTitle: "कमेंट्स व प्रतिक्रिया",
+commWallSub: "ग्राहकों और दुकानदारों के कमेंट्स देखें."
+},
+en: {
+subBrand: "Kasamade Super Store",
+navStore: "Store",
+navCart: "Cart",
+navOrders: "Orders",
+navProfile: "Profile & KYC",
+navSeller: "Seller",
+navOwner: "Owner",
+navSettings: "Settings",
+searchPlaceholder: "Search products, farm produce or shops...",
+clearBtn: "Clear",
+heroBadge: "Kasamade Mega Market",
+heroTitle: "Local Bazaar, Farm Produce & Daily Essentials in One Place",
+heroSub: "Verified sellers, direct produce pricing, quick cart & reliable order tracking.",
+kycQuickBtn: "Check KYC",
+goCartBtn: "View Cart",
+addToCart: "Add to Cart",
+buyNow: "Buy Now",
+stockText: "In Stock",
+cartTitle: "Shopping Cart",
+checkoutTitle: "Order Checkout",
+subtotalLabel: "Items Subtotal",
+deliveryLabel: "Delivery Fee",
+freeLabel: "FREE",
+totalPayableLabel: "Total Payable",
+lblCustName: "Customer Name",
+lblCustPhone: "Mobile Number",
+lblCustAddress: "Delivery Address",
+lblPayMode: "Payment Method",
+placeOrderBtn: "Place Order",
+ordersTitle: "Order History & Status",
+profileTitle: "Profile & Role (Customer / Seller / Owner)",
+lblRole: "User Role",
+roleCustomer: "Customer",
+roleSeller: "Seller (Shopkeeper)",
+roleOwner: "Owner (Platform Owner)",
+lblName: "Full Name",
+lblPhone: "Mobile Number",
+lblShopName: "Shop / Business Name",
+lblAddress: "Address",
+saveProfileBtn: "Save Profile",
+kycTitle: "KYC Verification (Identity & Bank/Shop Details)",
+kycDesc: "Complete KYC details to keep your seller or customer account verified.",
+lblDocType: "Document Type",
+lblDocNum: "Document Number",
+lblBankAcc: "Bank Account Number",
+lblIfsc: "IFSC Code",
+lblGst: "GST / Registration (Optional)",
+submitKycBtn: "Submit & Verify KYC",
+sellerTitle: "Seller / Shopkeeper Panel",
+sellerSub: "Add new products or farm produce, manage stock & pricing.",
+lblProdName: "Product / Produce Name",
+lblProdPrice: "Price (₹)",
+lblProdUnit: "Unit",
+lblProdCat: "Category",
+lblProdStock: "Stock Quantity",
+lblProdIcon: "Emoji / Icon",
+lblProdDesc: "Detailed Description",
+addProdBtn: "Add Product to Store",
+inventoryTitle: "Your Product Inventory",
+ownerTitle: "Owner Dashboard (Revenue, Commission & Orders)",
+ownerSub: "Control platform sales, commission rate & order status.",
+kpiOrders: "Total Orders",
+kpiSales: "Total Sales",
+kpiCommission: "Owner Commission",
+commRateLabel: "Platform Commission Rate (%)",
+commRateDesc: "Set commission percentage applied on each new order.",
+saveBtn: "Save",
+manageOrdersTitle: "Manage Order Status",
+allSettingsTitle: "All Settings (Language, Alerts, Demo Data & Reset)",
+setLangTitle: "Choose App Language",
+setLangDesc: "Switch interface across Marathi, Hindi or English.",
+setPrefTitle: "Notifications & Store Preferences",
+setNotifyLabel: "Show order & KYC toast alerts",
+setKycStrictLabel: "Prioritize KYC-verified sellers",
+resetTitle: "Reset Store Data",
+resetDesc: "Restore default catalog or clear local storage data.",
+restoreCatalogBtn: "Restore Demo Items",
+clearAllDataBtn: "Reset All Data",
+commWallTitle: "Comments & Feedback",
+commWallSub: "Read and post comments from buyers and sellers."
+}
+};
+​const CATEGORIES = [
+{ id: "all", mr: "सर्व", hi: "सभी", en: "All" },
+{ id: "agriculture", mr: "शेतीमाल", hi: "कृषि उपज", en: "Agriculture" },
+{ id: "grocery", mr: "किराणा", hi: "किराना", en: "Grocery" },
+{ id: "household", mr: "घरगुती", hi: "घरेलू", en: "Household" },
+{ id: "electronics", mr: "इलेक्ट्रॉनिक्स व साधन", hi: "इलेक्ट्रॉनिक्स व उपकरण", en: "Electronics & Tools" }
+];
+​const DEFAULT_PRODUCTS = [
+{ id: 101, name: "कांदा (उत्तम प्रत)", price: 1850, unit: "प्रति क्विंटल", category: "agriculture", stock: 60, icon: "🧅", seller: "कसमाडे शेतकरी गट", rating: 4.6, desc: "चांगल्या प्रतीचा साठवणूकयोग्य लाल कांदा, थेट शेतकऱ्यांकडून." },
+{ id: 102, name: "कापूस (लांब धागा)", price: 7250, unit: "प्रति क्विंटल", category: "agriculture", stock: 40, icon: "☁️", seller: "कसमाडे ॲग्रो ट्रेडर्स", rating: 4.8, desc: "स्वच्छ व कोरडा उत्तम प्रतीचा कापूस, वजन अचूक." },
+{ id: 103, name: "मका (पिवळा मका)", price: 2150, unit: "प्रति क्विंटल", category: "agriculture", stock: 85, icon: "🌽", seller: "कसमाडे शेतकरी गट", rating: 4.5, desc: "पोल्ट्री, पशुखाद्य व प्रक्रिया उद्योगासाठी दर्जेदार मका." },
+{ id: 104, name: "इंद्रायणी तांदूळ", price: 68, unit: "प्रति किलो", category: "grocery", stock: 120, icon: "🍚", seller: "लक्ष्मी किराणा मार्ट", rating: 4.7, desc: "सुगंधी व मऊ भातासाठी प्रसिद्ध इंद्रायणी तांदूळ पॅक." },
+{ id: 105, name: "शेंगदाणा तेल (घाण्याचे)", price: 170, unit: "प्रति लिटर", category: "grocery", stock: 50, icon: "🫗", seller: "कसमाडे ऑईल मिल", rating: 4.9, desc: "शुद्ध लाकडी घाण्याचे शेंगदाणा तेल, कोणतीही भेसळ नाही." },
+{ id: 106, name: "वॉशिंग पावडर व साबण कॉम्बो", price: 145, unit: "प्रति पॅक", category: "household", stock: 75, icon: "🧴", seller: "ग्रामीण होम मार्ट", rating: 4.4, desc: "रोजच्या कपडे धुण्यासाठी व घरगुती वापरासाठी बचत पॅक." },
+{ id: 107, name: "LED सोलर टॉर्च व बल्ब", price: 320, unit: "प्रति नग", category: "electronics", stock: 35, icon: "🔦", seller: "कसमाडे इलेक्ट्रिकल्स", rating: 4.5, desc: "लांब बॅटरी बॅकअप असलेली रिचार्जेबल व सोलर लाईट." },
+{ id: 108, name: "तूर डाळ (अनपॉलिश)", price: 148, unit: "प्रति किलो", category: "grocery", stock: 90, icon: "🫘", seller: "लक्ष्मी किराणा मार्ट", rating: 4.6, desc: "लवकर शिजणारी व चविष्ट अनपॉलिश तूर डाळ." }
+];
+​const DEFAULT_PROFILE = {
+role: "customer",
+name: "",
+phone: "",
+shop: "Kasamade Market",
+address: ""
+};
+​const DEFAULT_KYC = {
+verified: false,
+docType: "Aadhaar",
+docNum: "",
+bankAcc: "",
+ifsc: "",
+gst: ""
+};
+​const DEFAULT_PREFS = {
+notify: true,
+kycStrict: false
+};
+​const DEFAULT_COMMENTS = [
+{ id: 1, author: "संतोष पाटील", target: "कांदा (उत्तम प्रत)", text: "कांद्याची प्रत छान आहे, भावही योग्य वाटला.", createdAt: "आज" },
+{ id: 2, author: "मनीषा देशमुख", target: "शेंगदाणा तेल (घाण्याचे)", text: "तेलाचा सुगंध आणि गुणवत्ता खूप चांगली आहे.", createdAt: "आज" }
+];
+​let state = {
+tab: "store",
+category: "all"
+};
+​function readJSON(key, fallback) {
+try {
+const raw = localStorage.getItem(key);
+return raw ? JSON.parse(raw) : fallback;
+} catch {
+return fallback;
+}
+}
+​function writeJSON(key, value) {
+localStorage.setItem(key, JSON.stringify(value));
+}
+​function esc(str) {
+return String(str ?? "").replace(/[&<>"']/g, ch => ({
+"&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+}[ch]));
+}
+​function getLang() {
+const l = localStorage.getItem(STORAGE.lang);
+return ["mr", "hi", "en"].includes(l) ? l : "mr";
+}
+​function t(key) {
+const lang = getLang();
+return (I18N[lang] && I18N[lang][key]) || I18N.mr[key] || key;
+}
+​function showToast(msg) {
+const prefs = readJSON(STORAGE.prefs, DEFAULT_PREFS);
+if (prefs.notify === false) return;
+const box = document.getElementById("toastBox");
+const txt = document.getElementById("toastText");
+if (!box || !txt) return;
+txt.textContent = msg;
+box.classList.remove("hidden");
+clearTimeout(window.__toastTimer);
+window.__toastTimer = setTimeout(() => {
+box.classList.add("hidden");
+}, 3200);
+}
+​function hideToast() {
+document.getElementById("toastBox").classList.add("hidden");
+}
+​function ensureInitialData() {
+if (!localStorage.getItem(STORAGE.products)) writeJSON(STORAGE.products, DEFAULT_PRODUCTS);
+if (!localStorage.getItem(STORAGE.cart)) writeJSON(STORAGE.cart, []);
+if (!localStorage.getItem(STORAGE.orders)) writeJSON(STORAGE.orders, []);
+if (!localStorage.getItem(STORAGE.profile)) writeJSON(STORAGE.profile, DEFAULT_PROFILE);
+if (!localStorage.getItem(STORAGE.kyc)) writeJSON(STORAGE.kyc, DEFAULT_KYC);
+if (!localStorage.getItem(STORAGE.commission)) localStorage.setItem(STORAGE.commission, "5");
+if (!localStorage.getItem(STORAGE.prefs)) writeJSON(STORAGE.prefs, DEFAULT_PREFS);
+if (!localStorage.getItem(STORAGE.comments)) writeJSON(STORAGE.comments, DEFAULT_COMMENTS);
+if (!localStorage.getItem(STORAGE.ownerPin)) localStorage.setItem(STORAGE.ownerPin, "7560");
+if (!localStorage.getItem(STORAGE.wishlist)) writeJSON(STORAGE.wishlist, []);
+}
+​function changeLanguage(lang) {
+if (!["mr", "hi", "en"].includes(lang)) lang = "mr";
+localStorage.setItem(STORAGE.lang, lang);
+document.documentElement.lang = lang;
+document.getElementById("langSelect").value = lang;
+const sSel = document.getElementById("settingsLangSelect");
+if (sSel) sSel.value = lang;
+applyTranslations();
+renderCategories();
+updateRoleBadge();
+renderStore();
+if (state.tab === "cart") renderCart();
+if (state.tab === "orders") renderOrders();
+if (state.tab === "seller") renderSeller();
+if (state.tab === "owner") renderOwner();
+showToast("भाषा अपडेट झाली.");
+}
+​function applyTranslations() {
+document.querySelectorAll("[data-i18n]").forEach(el => {
+const key = el.getAttribute("data-i18n");
+el.textContent = t(key);
+});
+document.getElementById("subBrandText").textContent = t("subBrand");
+document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+}
+​function updateRoleBadge() {
+const prof = readJSON(STORAGE.profile, DEFAULT_PROFILE);
+const badge = document.getElementById("roleBadge");
+const roleMap = {
+customer: t("roleCustomer"),
+seller: t("roleSeller"),
+owner: t("roleOwner")
+};
+badge.textContent = roleMap[prof.role] || t("roleCustomer");
+}
+​function switchTab(tabName) {
+state.tab = tabName;
+const tabs = ["store", "cart", "orders", "profile", "seller", "owner", "settings"];
+tabs.forEach(tName => {
+const view = document.getElementById("view-" + tName);
+const navBtn = document.getElementById("nav-" + tName);
+if (view) view.classList.toggle("hidden", tName !== tabName);
+if (navBtn) {
+if (tName === tabName) {
+navBtn.className = "nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#ff9900] text-slate-950 transition";
+} else {
+navBtn.className = "nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#232f3e] hover:bg-[#37475a] text-white border border-slate-600 transition";
+}
+}
+});
+​const isStore = tabName === "store";
+document.getElementById("searchContainer").classList.toggle("hidden", !isStore);
+document.getElementById("categoryBar").classList.toggle("hidden", !isStore);
+​if (tabName === "store") {
+renderStore();
+renderCommunityFeed();
+}
+if (tabName === "cart") renderCart();
+if (tabName === "orders") renderOrders();
+if (tabName === "profile") renderProfileAndKyc();
+if (tabName === "seller") renderSeller();
+if (tabName === "owner") renderOwner();
+if (tabName === "settings") renderSettings();
+}
+​function renderCategories() {
+const lang = getLang();
+const container = document.getElementById("categoryChips");
+container.innerHTML = CATEGORIES.map(cat => {
+const active = state.category === cat.id;
+const label = cat[lang] || cat.mr;
+return <button type="button" onclick="selectCategory('${cat.id}')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition ${ active ? "bg-[#ff9900] text-slate-950 font-bold" : "bg-[#37475a] hover:bg-[#48576b] text-white" }">${esc(label)}</button>;
+}).join("");
+}
+​function selectCategory(catId) {
+state.category = catId;
+renderCategories();
+renderStore();
+}
+​function clearSearch() {
+document.getElementById("searchInput").value = "";
+document.getElementById("sortSelect").value = "popular";
+onlyWishlistView = false;
+updateWishlistFilterUI();
+renderStore();
+}
+​function toggleWishlist(productId, event) {
+if (event) event.stopPropagation();
+let list = readJSON(STORAGE.wishlist, []);
+if (list.includes(productId)) {
+list = list.filter(id => id !== productId);
+showToast("विशलिस्टमधून काढले.");
+} else {
+list.push(productId);
+showToast("विशलिस्टमध्ये सेव्ह केले ♥");
+}
+writeJSON(STORAGE.wishlist, list);
+updateWishlistBadge();
+renderStore();
+}
+​function updateWishlistBadge() {
+const list = readJSON(STORAGE.wishlist, []);
+const el = document.getElementById("wishlistCountBadge");
+if (el) el.textContent = list.length;
+}
+​function toggleWishlistFilter() {
+onlyWishlistView = !onlyWishlistView;
+updateWishlistFilterUI();
+renderStore();
+}
+​function updateWishlistFilterUI() {
+const btn = document.getElementById("wishlistFilterBtn");
+if (!btn) return;
+if (onlyWishlistView) {
+btn.className = "px-4 py-2.5 rounded-xl bg-rose-500 text-white text-xs sm:text-sm font-bold shadow";
+} else {
+btn.className = "px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/25";
+}
+}
+​function getCategoryLabel(catId) {
+const lang = getLang();
+const found = CATEGORIES.find(c => c.id === catId);
+return found ? (found[lang] || found.mr) : catId;
+}
+​function renderStore() {
+const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS);
+const prefs = readJSON(STORAGE.prefs, DEFAULT_PREFS);
+const wishlist = readJSON(STORAGE.wishlist, []);
+const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+const sortBy = (document.getElementById("sortSelect") && document.getElementById("sortSelect").value) || "popular";
+​let filtered = products.filter(p => {
+const matchCat = state.category === "all" || p.category === state.category;
+const matchWish = !onlyWishlistView || wishlist.includes(p.id);
+const matchQuery = !q ||
+p.name.toLowerCase().includes(q) ||
+p.seller.toLowerCase().includes(q) ||
+(p.desc || "").toLowerCase().includes(q);
+return matchCat && matchWish && matchQuery;
+});
+​if (sortBy === "priceLow") {
+filtered = [...filtered].sort((a, b) => Number(a.price) - Number(b.price));
+} else if (sortBy === "priceHigh") {
+filtered = [...filtered].sort((a, b) => Number(b.price) - Number(a.price));
+} else if (sortBy === "ratingHigh") {
+filtered = [...filtered].sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0));
+} else if (prefs.kycStrict) {
+const kyc = readJSON(STORAGE.kyc, DEFAULT_KYC);
+if (kyc.verified) {
+filtered = [...filtered].sort((a, b) => (b.rating || 0) - (a.rating || 0));
+}
+}
+​const grid = document.getElementById("productGrid");
+if (!filtered.length) {
+grid.innerHTML = <div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-600 font-medium">कोणतीही जुळणारी वस्तू सापडली नाही.</div>;
+return;
+}
+​grid.innerHTML = filtered.map(p => {
+const isWished = wishlist.includes(p.id);
+const mrp = Math.round(Number(p.price) * 1.18);
+const discountPct = Math.max(5, Math.round(((mrp - Number(p.price)) / mrp) * 100));
+return `
+<article class="bg-white rounded-2xl p-4 shadow-sm hover:shadow-md transition border border-slate-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">✓ Assured</span>
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-700 text-white">★ {esc(p.rating || 4.5)}</span>
+<button type="button" onclick="toggleWishlist({p.id}, event)" aria-label="Wishlist" class="text-base leading-none px-1.5 py-0.5 rounded-full hover:bg-rose-50 ${isWished ? "text-rose-600" : "text-slate-400"}">
+${isWished ? "♥" : "♡"}
+</button>
+</div>
+</div>
+​<div onclick="openProductModal(${p.id})" class="cursor-pointer rounded-xl bg-slate-50 border border-slate-100 py-6 text-center text-5xl mb-3 select-none">
+${esc(p.icon || "🛒")}
+</div>
+​<h3 onclick="openProductModal(${p.id})" class="cursor-pointer font-bold text-base text-slate-900 hover:text-amber-700 line-clamp-2">{esc(p.name)}</h3>
+<p class="text-xs text-slate-500 mt-0.5">{esc(p.seller)} • <span class="text-slate-600 font-medium">{esc(getCategoryLabel(p.category))}</span></p>
+<p class="text-xs text-emerald-700 font-semibold mt-1">{t("stockText")}: ${esc(p.stock)} ${esc(p.unit)} • ७ दिवस रिटर्न/बदली</p>
+</div>
+​<div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
+<div class="flex items-baseline flex-wrap gap-2">
+<span class="text-xl font-extrabold text-[#b12704]">₹{Number(p.price).toLocaleString("en-IN")}</span>
+<span class="text-xs line-through text-slate-400">₹{mrp.toLocaleString("en-IN")}</span>
+<span class="text-xs font-bold text-emerald-700">${discountPct}% सूट</span>
+<span class="text-xs text-slate-500">/ ${esc(p.unit)}</span>
+</div>
+​<div class="grid grid-cols-2 gap-2">
+<button type="button" onclick="addToCart(${p.id}, false)" class="py-2 px-2.5 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] text-slate-950 font-bold text-xs border border-amber-300">
+${t("addToCart")}
+</button>
+<button type="button" onclick="addToCart(${p.id}, true)" class="py-2 px-2.5 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-extrabold text-xs">
+${t("buyNow")}
+</button>
+</div>
+</div>
+</article>
+`;
+}).join("");
+syncCommentTargetOptions(products);
+}
+​function syncCommentTargetOptions(products) {
+const sel = document.getElementById("commentTarget");
+if (!sel) return;
+const prev = sel.value || "Kasamade Market";
+sel.innerHTML = <option value="Kasamade Market">Kasamade Market</option> +
+products.map(p => <option value="${esc(p.name)}">${esc(p.name)}</option>).join("");
+sel.value = Array.from(sel.options).some(o => o.value === prev) ? prev : "Kasamade Market";
+}
+​function addComment(e) {
+e.preventDefault();
+const author = document.getElementById("commentAuthor").value.trim();
+const target = document.getElementById("commentTarget").value;
+const text = document.getElementById("commentText").value.trim();
+if (!author || !text) return;
+​const comments = readJSON(STORAGE.comments, []);
+comments.unshift({
+id: Date.now(),
+author,
+target,
+text,
+createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+});
+writeJSON(STORAGE.comments, comments);
+document.getElementById("commentText").value = "";
+renderCommunityFeed();
+showToast("कॉमेंट पोस्ट झाली!");
+}
+​function renderCommunityFeed() {
+const comments = readJSON(STORAGE.comments, []);
+const cBadge = document.getElementById("totalCommentsCount");
+if (cBadge) cBadge.textContent = comments.length;
+​const box = document.getElementById("communityFeedContainer");
+if (!box) return;
+if (!comments.length) {
+box.innerHTML = <div class="py-4 text-xs text-slate-500">अजून कोणतीही कॉमेंट नाही.</div>;
+return;
+}
+​box.innerHTML = comments.slice(0, 12).map(c => <div class="py-3 flex items-start justify-between gap-3"> <div> <div class="flex flex-wrap items-center gap-2"> <span class="font-bold text-xs sm:text-sm text-slate-900">${esc(c.author)}</span> <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600"> 💬 ${esc(c.target)} </span> <span class="text-[11px] text-slate-400">${esc(c.createdAt)}</span> </div> <p class="text-xs sm:text-sm text-slate-700 mt-1">${esc(c.text)}</p> </div> </div>).join("");
+}
+​function openProductModal(productId) {
+const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS);
+const p = products.find(item => item.id === productId);
+if (!p) return;
+​const mrp = Math.round(Number(p.price) * 1.18);
+document.getElementById("modalContent").innerHTML = <div class="text-center text-6xl py-4 bg-slate-50 rounded-2xl border border-slate-100">${esc(p.icon || "🛒")}</div> <div class="flex items-center justify-between gap-2 pt-2"> <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">✓ Assured</span> <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-700 text-white">★ ${esc(p.rating || 4.5)}</span> </div> <h3 class="text-xl font-extrabold text-slate-900">${esc(p.name)}</h3> <p class="text-xs text-slate-500">${esc(p.seller)} • ${esc(getCategoryLabel(p.category))}</p> <p class="text-sm text-slate-700">${esc(p.desc || "दर्जेदार व खात्रीशीर वस्तू.")}</p> <div class="flex items-baseline gap-2 pt-1"> <span class="text-2xl font-extrabold text-[#b12704]">₹${Number(p.price).toLocaleString("en-IN")}</span> <span class="text-sm line-through text-slate-400">₹${mrp.toLocaleString("en-IN")}</span> <span class="text-xs text-slate-500">/ ${esc(p.unit)}</span> </div> <div class="grid grid-cols-2 gap-3 pt-2"> <button type="button" onclick="addToCart(${p.id}, false); closeProductModal();" class="py-2.5 px-4 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] text-slate-950 font-bold text-sm"> ${t("addToCart")} </button> <button type="button" onclick="addToCart(${p.id}, true); closeProductModal();" class="py-2.5 px-4 rounded-xl bg-[#ff9900] hover:bg-[#f08804] text-slate-950 font-extrabold text-sm"> ${t("buyNow")} </button> </div>;
+document.getElementById("productModal").classList.remove("hidden");
+}
+​function closeProductModal() {
+document.getElementById("productModal").classList.add("hidden");
+}
+​function addToCart(productId, goCheckout) {
+const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS);
+const prod = products.find(p => p.id === productId);
+if (!prod) return;
+​const cart = readJSON(STORAGE.cart, []);
+const existing = cart.find(item => item.id === productId);
+if (existing) {
+existing.qty += 1;
+} else {
+cart.push({
+id: prod.id,
+name: prod.name,
+price: Number(prod.price),
+unit: prod.unit,
+icon: prod.icon || "🛒",
+qty: 1
+});
+}
+writeJSON(STORAGE.cart, cart);
+updateCartBadge();
+showToast(${prod.name} - ${t("addToCart")});
+if (goCheckout) {
+switchTab("cart");
+}
+}
+​function updateCartBadge() {
+const cart = readJSON(STORAGE.cart, []);
+const totalQty = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+document.getElementById("cartBadgeCount").textContent = totalQty;
+}
+​function changeCartQty(productId, delta) {
+let cart = readJSON(STORAGE.cart, []);
+cart = cart
+.map(item => item.id === productId ? { ...item, qty: Number(item.qty) + delta } : item)
+.filter(item => item.qty > 0);
+writeJSON(STORAGE.cart, cart);
+updateCartBadge();
+renderCart();
+}
+​function renderCart() {
+const cart = readJSON(STORAGE.cart, []);
+const prof = readJSON(STORAGE.profile, DEFAULT_PROFILE);
+const container = document.getElementById("cartItemsContainer");
+​if (!document.getElementById("chkName").value && prof.name) {
+document.getElementById("chkName").value = prof.name;
+}
+if (!document.getElementById("chkPhone").value && prof.phone) {
+document.getElementById("chkPhone").value = prof.phone;
+}
+if (!document.getElementById("chkAddress").value && prof.address) {
+document.getElementById("chkAddress").value = prof.address;
+}
+​if (!cart.length) {
+container.innerHTML = <div class="py-8 text-center text-slate-500 text-sm">तुमची कार्ट रिकामी आहे. स्टोअरमधून वस्तू जोडा.</div>;
+document.getElementById("cartSubtotal").textContent = "₹0";
+document.getElementById("cartGrandTotal").textContent = "₹0";
+document.getElementById("placeOrderBtn").disabled = true;
+document.getElementById("placeOrderBtn").classList.add("opacity-50", "cursor-not-allowed");
+return;
+}
+​document.getElementById("placeOrderBtn").disabled = false;
+document.getElementById("placeOrderBtn").classList.remove("opacity-50", "cursor-not-allowed");
+​container.innerHTML = cart.map(item => <div class="py-3.5 flex flex-wrap items-center justify-between gap-3"> <div class="flex items-center gap-3"> <div class="text-3xl bg-slate-100 rounded-xl p-2">${esc(item.icon || "🛒")}</div> <div> <div class="font-bold text-sm text-slate-900">${esc(item.name)}</div> <div class="text-xs text-slate-500">₹${Number(item.price).toLocaleString("en-IN")} / ${esc(item.unit)}</div> </div> </div> <div class="flex items-center gap-2"> <button type="button" onclick="changeCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold text-sm">-</button> <span class="w-6 text-center text-sm font-bold">${item.qty}</span> <button type="button" onclick="changeCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold text-sm">+</button> <span class="ml-2 font-extrabold text-sm text-slate-900">₹${(Number(item.price) * Number(item.qty)).toLocaleString("en-IN")}</span> </div> </div>).join("");
+​const subtotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
+document.getElementById("cartSubtotal").textContent = "₹" + subtotal.toLocaleString("en-IN");
+document.getElementById("cartGrandTotal").textContent = "₹" + subtotal.toLocaleString("en-IN");
+}
+​function placeOrder(e) {
+e.preventDefault();
+const cart = readJSON(STORAGE.cart, []);
+if (!cart.length) return;
+​const name = document.getElementById("chkName").value.trim();
+const phone = document.getElementById("chkPhone").value.trim();
+const address = document.getElementById("chkAddress").value.trim();
+const payMode = document.getElementById("chkPayMode").value;
+​const total = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
+const commRate = Number(localStorage.getItem(STORAGE.commission) || "5");
+const commissionAmt = Math.round((total * commRate) / 100);
+​const newOrder = {
+id: "KM" + Date.now().toString().slice(-6),
+customer: name,
+phone,
+address,
+payMode,
+items: cart,
+total,
+commissionRate: commRate,
+commissionAmt,
+status: "Placed",
+createdAt: new Date().toLocaleString()
+};
+​const orders = readJSON(STORAGE.orders, []);
+orders.unshift(newOrder);
+writeJSON(STORAGE.orders, orders);
+writeJSON(STORAGE.cart, []);
+updateCartBadge();
+renderCart();
+showToast(ऑर्डर #${newOrder.id} नोंदवली गेली!);
+switchTab("orders");
+}
+​function renderOrders() {
+const orders = readJSON(STORAGE.orders, []);
+const container = document.getElementById("ordersListContainer");
+document.getElementById("ordersCountBadge").textContent = ${orders.length} Orders;
+​if (!orders.length) {
+container.innerHTML = <div class="py-8 text-center text-slate-500 text-sm">अजून कोणतीही ऑर्डर नोंदवलेली नाही.</div>;
+return;
+}
+​container.innerHTML = orders.map(o => <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60 space-y-2"> <div class="flex flex-wrap items-center justify-between gap-2"> <div> <span class="font-extrabold text-sm text-slate-900">#${esc(o.id)}</span> <span class="text-xs text-slate-500 ml-2">${esc(o.createdAt)}</span> </div> <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900">${esc(o.status || "Placed")}</span> </div> <div class="text-xs text-slate-700"> <strong>${esc(o.customer)}</strong> (${esc(o.phone)}) • ${esc(o.address)} • <span class="font-semibold">${esc(o.payMode || "COD")}</span> </div> <div class="text-xs text-slate-600"> ${o.items.map(i =>${esc(i.name)} × ${i.qty}).join(", ")} </div> <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 text-sm"> <span class="text-xs text-slate-500">कमिशन (${esc(o.commissionRate)}%): ₹${Number(o.commissionAmt || 0).toLocaleString("en-IN")}</span> <span class="font-extrabold text-[#b12704]">₹${Number(o.total).toLocaleString("en-IN")}</span> </div> </div> ).join("");
+}
+​function renderProfileAndKyc() {
+const prof = readJSON(STORAGE.profile, DEFAULT_PROFILE);
+const kyc = readJSON(STORAGE.kyc, DEFAULT_KYC);
+​document.getElementById("profRole").value = prof.role || "customer";
+document.getElementById("profName").value = prof.name || "";
+document.getElementById("profPhone").value = prof.phone || "";
+document.getElementById("profShop").value = prof.shop || "";
+document.getElementById("profAddress").value = prof.address || "";
+​document.getElementById("kycDocType").value = kyc.docType || "Aadhaar";
+document.getElementById("kycDocNum").value = kyc.docNum || "";
+document.getElementById("kycBankAcc").value = kyc.bankAcc || "";
+document.getElementById("kycIfsc").value = kyc.ifsc || "";
+document.getElementById("kycGst").value = kyc.gst || "";
+​const pill = document.getElementById("kycStatusPill");
+if (kyc.verified) {
+pill.textContent = "KYC Verified ✓";
+pill.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800";
+} else {
+pill.textContent = "KYC Pending";
+pill.className = "text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900";
+}
+}
+​function saveProfile(e) {
+e.preventDefault();
+const updated = {
+role: document.getElementById("profRole").value,
+name: document.getElementById("profName").value.trim(),
+phone: document.getElementById("profPhone").value.trim(),
+shop: document.getElementById("profShop").value.trim(),
+address: document.getElementById("profAddress").value.trim()
+};
+writeJSON(STORAGE.profile, updated);
+updateRoleBadge();
+showToast(t("saveProfileBtn"));
+}
+​function submitKyc(e) {
+e.preventDefault();
+const kyc = {
+verified: true,
+docType: document.getElementById("kycDocType").value,
+docNum: document.getElementById("kycDocNum").value.trim(),
+bankAcc: document.getElementById("kycBankAcc").value.trim(),
+ifsc: document.getElementById("kycIfsc").value.trim().toUpperCase(),
+gst: document.getElementById("kycGst").value.trim().toUpperCase()
+};
+writeJSON(STORAGE.kyc, kyc);
+renderProfileAndKyc();
+showToast("KYC Verified ✓");
+}
+​function renderSeller() {
+const kyc = readJSON(STORAGE.kyc, DEFAULT_KYC);
+const notice = document.getElementById("sellerKycNotice");
+if (kyc.verified) {
+notice.textContent = "KYC Verified ✓";
+notice.className = "text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800";
+} else {
+notice.textContent = "Complete KYC in Profile";
+notice.className = "text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-900";
+}
+​const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS);
+const list = document.getElementById("sellerInventoryList");
+list.innerHTML = products.map(p => <div class="py-3 flex flex-wrap items-center justify-between gap-2"> <div class="flex items-center gap-3"> <span class="text-2xl">${esc(p.icon || "🛒")}</span> <div> <div class="font-bold text-sm text-slate-900">${esc(p.name)} — <span class="text-[#b12704]">₹${Number(p.price).toLocaleString("en-IN")}</span> <span class="text-xs text-slate-500">/ ${esc(p.unit)}</span></div> <div class="text-xs text-slate-500">${esc(getCategoryLabel(p.category))} • ${t("stockText")}: ${esc(p.stock)} • ${esc(p.seller)}</div> </div> </div> <button type="button" onclick="deleteProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200"> हटवा </button> </div>).join("");
+}
+​function addProduct(e) {
+e.preventDefault();
+const prof = readJSON(STORAGE.profile, DEFAULT_PROFILE);
+const name = document.getElementById("prodName").value.trim();
+const price = Number(document.getElementById("prodPrice").value);
+const unit = document.getElementById("prodUnit").value.trim() || "प्रति नग";
+const category = document.getElementById("prodCat").value;
+const stock = Number(document.getElementById("prodStock").value) || 1;
+const icon = document.getElementById("prodIcon").value.trim() || "🛒";
+const desc = document.getElementById("prodDesc").value.trim();
+​if (!name || price <= 0) return;
+​const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS);
+products.unshift({
+id: Date.now(),
+name,
+price,
+unit,
+category,
+stock,
+icon,
+desc,
+rating: 4.5,
+seller: prof.shop || prof.name || "स्थानिक दुकानदार"
+});
+writeJSON(STORAGE.products, products);
+e.target.reset();
+document.getElementById("prodUnit").value = "प्रति क्विंटल";
+document.getElementById("prodStock").value = "25";
+document.getElementById("prodIcon").value = "🌾";
+renderSeller();
+renderStore();
+showToast("नवीन वस्तू स्टोअरमध्ये जोडली!");
+}
+​function deleteProduct(productId) {
+const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS).filter(p => p.id !== productId);
+writeJSON(STORAGE.products, products);
+renderSeller();
+renderStore();
+showToast("वस्तू काढून टाकली.");
+}
+​function unlockOwnerPanel(e) {
+e.preventDefault();
+const entered = document.getElementById("ownerPinInput").value.trim();
+const savedPin = localStorage.getItem(STORAGE.ownerPin) || "7560";
+if (entered === savedPin) {
+isOwnerUnlocked = true;
+document.getElementById("ownerPinInput").value = "";
+renderOwner();
+showToast("ओनर डॅशबोर्ड अनलॉक झाला.");
+} else {
+showToast("चुकीचा ओनर PIN!");
+}
+}
+​function lockOwnerPanel() {
+isOwnerUnlocked = false;
+renderOwner();
+showToast("ओनर पॅनेल लॉक केले आहे.");
+}
+​function updateOwnerPin() {
+const nextPin = (document.getElementById("newOwnerPinInput").value || "").trim();
+if (nextPin.length < 4) {
+showToast("किमान ४ अंकी पिन टाका.");
+return;
+}
+localStorage.setItem(STORAGE.ownerPin, nextPin);
+document.getElementById("newOwnerPinInput").value = "";
+showToast("नवीन ओनर PIN सेव्ह केला आहे.");
+}
+​function renderOwner() {
+const lockBox = document.getElementById("ownerLockBox");
+const dashBox = document.getElementById("ownerDashboardBox");
+if (!isOwnerUnlocked) {
+if (lockBox) lockBox.classList.remove("hidden");
+if (dashBox) dashBox.classList.add("hidden");
+return;
+}
+if (lockBox) lockBox.classList.add("hidden");
+if (dashBox) dashBox.classList.remove("hidden");
+​const orders = readJSON(STORAGE.orders, []);
+const products = readJSON(STORAGE.products, DEFAULT_PRODUCTS);
+const totalSales = orders.reduce((s, o) => s + Number(o.total || 0), 0);
+const totalComm = orders.reduce((s, o) => s + Number(o.commissionAmt || 0), 0);
+​document.getElementById("kpiOrders").textContent = orders.length;
+document.getElementById("kpiSales").textContent = "₹" + totalSales.toLocaleString("en-IN");
+document.getElementById("kpiCommission").textContent = "₹" + totalComm.toLocaleString("en-IN");
+document.getElementById("kpiProducts").textContent = products.length;
+document.getElementById("ownerCommInput").value = localStorage.getItem(STORAGE.commission) || "5";
+​const box = document.getElementById("ownerOrdersContainer");
+if (!orders.length) {
+box.innerHTML = <div class="text-sm text-slate-500 py-4">ऑर्डर्स उपलब्ध नाहीत.</div>;
+return;
+}
+​box.innerHTML = orders.map(o => <div class="rounded-xl border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-2 bg-white"> <div> <span class="font-bold text-sm">#${esc(o.id)}</span> • <span class="text-xs text-slate-600">${esc(o.customer)} (₹${Number(o.total).toLocaleString("en-IN")})</span> </div> <select onchange="updateOrderStatus('${esc(o.id)}', this.value)" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold bg-slate-50"> <option value="Placed" ${o.status === "Placed" ? "selected" : ""}>Placed</option> <option value="Packed" ${o.status === "Packed" ? "selected" : ""}>Packed</option> <option value="Out for Delivery" ${o.status === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option> <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option> </select> </div>).join("");
+}
+​function saveCommissionRate() {
+const val = Number(document.getElementById("ownerCommInput").value);
+if (isNaN(val) || val < 0 || val > 50) {
+showToast("० ते ५०% दरम्यान वैध कमिशन टाका.");
+return;
+}
+localStorage.setItem(STORAGE.commission, String(val));
+renderOwner();
+renderCart();
+showToast(कमिशन दर ${val}% सेट केला.);
+}
+​function updateOrderStatus(orderId, status) {
+const orders = readJSON(STORAGE.orders, []);
+const updated = orders.map(o => o.id === orderId ? { ...o, status } : o);
+writeJSON(STORAGE.orders, updated);
+renderOrders();
+showToast(ऑर्डर #${orderId} → ${status});
+}
+​function renderSettings() {
+document.getElementById("settingsLangSelect").value = getLang();
+const prefs = readJSON(STORAGE.prefs, DEFAULT_PREFS);
+document.getElementById("prefNotify").checked = prefs.notify !== false;
+document.getElementById("prefKycStrict").checked = Boolean(prefs.kycStrict);
+}
+​function savePreferences() {
+const prefs = {
+notify: document.getElementById("prefNotify").checked,
+kycStrict: document.getElementById("prefKycStrict").checked
+};
+writeJSON(STORAGE.prefs, prefs);
+renderStore();
+showToast(t("setPrefTitle"));
+}
+​function restoreDefaultCatalog() {
+writeJSON(STORAGE.products, DEFAULT_PRODUCTS);
+renderStore();
+renderSeller();
+renderOwner();
+showToast(t("restoreCatalogBtn"));
+}
+​function resetAllData() {
+Object.values(STORAGE).forEach(k => localStorage.removeItem(k));
+ensureInitialData();
+updateCartBadge();
+updateWishlistBadge();
+applyTranslations();
+renderCategories();
+renderStore();
+renderCart();
+renderOrders();
+renderProfileAndKyc();
+renderSeller();
+renderOwner();
+renderSettings();
+showToast(t("clearAllDataBtn"));
+}
+​window.addEventListener("DOMContentLoaded", () => {
+ensureInitialData();
+const savedLang = getLang();
+document.documentElement.lang = savedLang;
+document.getElementById("langSelect").value = savedLang;
+document.getElementById("settingsLangSelect").value = savedLang;
+applyTranslations();
+renderCategories();
+updateRoleBadge();
+updateCartBadge();
+updateWishlistBadge();
+renderStore();
+renderCommunityFeed();
+});
+</script>
 </body>
-</html>
-```
+  </html>
