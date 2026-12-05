@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasamade Market - बाजार भाव</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1b5e20" />
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #f4f7f4; color: #1f2937; }
+    header {
+      background: #1b5e20;
+      color: #ffffff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+    .container { max-width: 720px; margin: 16px auto; padding: 0 14px 40px; }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: #1b5e20; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    input, select, button {
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+    }
+    input, select { flex: 1; min-width: 140px; background: #fff; }
+    button {
+      background: #1b5e20;
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #144717; }
+    .rate-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .rate-item:last-child { border-bottom: none; }
+    .rate-name { font-weight: bold; font-size: 16px; }
+    .rate-sub { font-size: 12px; color: #6b7280; margin-top: 2px; }
+    .rate-price { font-weight: bold; font-size: 17px; color: #1b5e20; }
+    .empty { color: #6b7280; font-size: 14px; padding: 8px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Kasamade Market</h1>
+    <p>शेतकरी कसमाडे बाजार भाव व मार्केट माहिती</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>नवीन बाजार भाव जोडा</h2>
+      <form id="rateForm">
+        <div class="row">
+          <input type="text" id="cropName" placeholder="माल / पिकाचे नाव (उदा. कांदा, कापूस)" required />
+          <input type="number" id="cropRate" placeholder="भाव (₹)" required />
+        </div>
+        <div class="row">
+          <select id="cropUnit">
+            <option value="प्रति क्विंटल">प्रति क्विंटल</option>
+            <option value="प्रति किलो">प्रति किलो</option>
+            <option value="प्रति पोते">प्रति पोते</option>
+          </select>
+          <button type="submit">भाव सेव्ह करा</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>आजचे बाजार भाव</h2>
+      <div id="rateList"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kasamade_market_rates_v1";
+    const defaultRates = [
+      { name: "कांदा", rate: 1850, unit: "प्रति क्विंटल", time: "आज" },
+      { name: "कापूस", rate: 7200, unit: "प्रति क्विंटल", time: "आज" },
+      { name: "मका", rate: 2150, unit: "प्रति क्विंटल", time: "आज" }
+    ];
+
+    function getRates() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultRates));
+        return defaultRates;
+      }
+      try {
+        return JSON.parse(saved);
+      } catch {
+        return defaultRates;
+      }
+    }
+
+    function renderRates() {
+      const listEl = document.getElementById("rateList");
+      const rates = getRates();
+      if (!rates.length) {
+        listEl.innerHTML = '<div class="empty">अजून कोणतेही भाव नोंदवलेले नाहीत.</div>';
+        return;
+      }
+      listEl.innerHTML = rates.map(item => `
+        <div class="rate-item">
+          <div>
+            <div class="rate-name">${escapeHtml(item.name)}</div>
+            <div class="rate-sub">${escapeHtml(item.unit)} • ${escapeHtml(item.time)}</div>
+          </div>
+          <div class="rate-price">₹${Number(item.rate).toLocaleString("en-IN")}</div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    document.getElementById("rateForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("cropName").value.trim();
+      const rate = document.getElementById("cropRate").value.trim();
+      const unit = document.getElementById("cropUnit").value;
+      if (!name || !rate) return;
+
+      const rates = getRates();
+      rates.unshift({ name, rate, unit, time: "आत्ताच" });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rates));
+      renderRates();
+      this.reset();
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    renderRates();
+  </script>
+</body>
+</html>
