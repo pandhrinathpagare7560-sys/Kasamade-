@@ -1,0 +1,22 @@
+{
+  "name": "Kasamade Market",
+  "short_name": "Kasamade",
+  "description": "Shetkari Kasamade Bazar Bhav",
+  "start_url": "/Kasamade-/",
+  "scope": "/Kasamade-/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1b5e20",
+  "icons": [
+    {
+      "src": "IMG-20261205-WA013.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "IMG-20261205-WA013.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
